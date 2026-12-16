@@ -99,15 +99,22 @@
   .cell p { margin-top: 10px; font: 14.5px/1.6 var(--read); color: var(--mid); }
 
   /* tiers */
-  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .tier { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); }
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tier { display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; border: 1px solid var(--line); background: var(--panel); padding: 0; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .tier:hover, .tier:focus-visible { border-color: var(--acid); transform: translateY(-2px); outline: none; }
+  .tier.mystery { border: 1px dashed var(--acid); background: linear-gradient(180deg, rgba(200,255,0,.07), var(--panel) 45%); }
+  .tier.mystery .hd span { color: var(--acid); }
   .tier.top { border-color: var(--acid); }
-  .tier .hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 24px 24px 20px; border-bottom: 1px solid var(--line); }
-  .tier .hd span:first-child { font-size: 26px; }
-  .tier ul { list-style: none; padding: 8px 24px 20px; flex: 1; }
-  .tier li { padding: 12px 0; border-bottom: 1px dashed var(--line); font: 15px/1.45 var(--read); display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .tier .hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 22px 20px 18px; border-bottom: 1px solid var(--line); width: 100%; }
+  .tier .hd span:first-child { font-size: 24px; }
+  .tier .hd span:last-child { font-size: 13px; color: var(--mid); }
+  .tier ul { list-style: none; padding: 8px 20px 18px; flex: 1; width: 100%; }
+  .tier li { padding: 11px 0; border-bottom: 1px dashed var(--line); font: 14px/1.45 var(--read); display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
   .tier li:last-child { border-bottom: 0; }
   .tier li::before { content: "+"; color: var(--acid); }
+  .tier .pick { padding: 12px 20px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mid); width: 100%; }
+  .tier:hover .pick, .tier.mystery .pick { color: var(--acid); }
+  @media (max-width: 1080px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
 
   .end { text-align: center; padding: 40px 0 120px; }
   .end .btn { font-size: 16px; padding: 20px 30px; }
@@ -211,18 +218,26 @@
 <section><div class="wrap">
   <h2>Tiers<span class="h2s">10% off for the 3-event series (Jan, Feb, Mar) · Flexible custom tiers available</span></h2>
   <div class="tiers">
-    <div class="tier top">
+    <button type="button" class="tier mystery" data-interest data-tier="custom">
+      <div class="hd"><span>???</span><span>$???</span></div>
+      <ul><li>Everything in ROOT</li><li>Anchor or co-host the series</li><li>Custom track, format or hardware activation</li><li>Want to go bigger? Tell us</li></ul>
+      <div class="pick">Inquire →</div>
+    </button>
+    <button type="button" class="tier top" data-interest data-tier="root">
       <div class="hd"><span>ROOT</span><span>$20,000 / event</span></div>
       <ul><li>Everything in SUDO</li><li>Top billing &amp; keynote</li><li>On-site booth</li><li>First look at the hiring pool</li><li>6 rep passes</li></ul>
-    </div>
-    <div class="tier">
+      <div class="pick">Select ROOT →</div>
+    </button>
+    <button type="button" class="tier" data-interest data-tier="sudo">
       <div class="hd"><span>SUDO</span><span>$15,000 / event</span></div>
       <ul><li>Everything in USER</li><li>Named prize track</li><li>2 judge seats</li><li>4 rep passes</li><li>30-min talk or workshop</li></ul>
-    </div>
-    <div class="tier">
+      <div class="pick">Select SUDO →</div>
+    </button>
+    <button type="button" class="tier" data-interest data-tier="user">
       <div class="hd"><span>USER</span><span>$10,000 / event</span></div>
       <ul><li>Logo on site &amp; signage</li><li>Stage shout-out</li><li>2 judge passes</li></ul>
-    </div>
+      <div class="pick">Select USER →</div>
+    </button>
   </div>
 </div></section>
 
@@ -241,10 +256,10 @@
     <label class="f"><span class="k">Your name</span><input name="name" required maxlength="160" autocomplete="name"></label>
     <label class="f"><span class="k">Email</span><input name="email" type="email" required autocomplete="email"></label>
     <div><span class="k" id="tier-label">Tier</span><div class="opts" role="radiogroup" aria-labelledby="tier-label">
-      <label><input type="radio" name="tier" value="root" required>ROOT</label>
+      <label><input type="radio" name="tier" value="custom" required>??? / Custom</label>
+      <label><input type="radio" name="tier" value="root">ROOT</label>
       <label><input type="radio" name="tier" value="sudo">SUDO</label>
       <label><input type="radio" name="tier" value="user">USER</label>
-      <label><input type="radio" name="tier" value="custom">Custom</label>
     </div></div>
     <div><span class="k" id="scope-label">Scope</span><div class="opts" role="radiogroup" aria-labelledby="scope-label">
       <label><input type="radio" name="scope" value="single" required>Jan 23 only</label>
@@ -289,10 +304,19 @@ new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; sync(); }).obs
 new IntersectionObserver(([e]) => { endSeen = e.isIntersecting; sync(); }).observe(endBtn);
 
 const dlg = document.getElementById("dlg");
-document.querySelectorAll("[data-interest]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); dlg.showModal(); showChallenge(); }));
-document.getElementById("close").addEventListener("click", () => dlg.close());
-// posts to GPCC Forms (form.theschool.nyc), which stores it and pings the team in Slack
 const form = document.getElementById("form"), msg = document.getElementById("msg");
+document.querySelectorAll("[data-interest]").forEach((b) => b.addEventListener("click", (e) => {
+  e.preventDefault();
+  const tier = b.dataset.tier;
+  if (tier) {
+    const radio = form.querySelector(`input[name="tier"][value="${tier}"]`);
+    if (radio) radio.checked = true;
+  }
+  dlg.showModal();
+  showChallenge();
+}));
+document.getElementById("close").addEventListener("click", () => dlg.close());
+// posts to GPCC Forms (form.theschool.nyc)
 const challenge = form.querySelector(".cf-turnstile");
 let widget;
 function showChallenge() {
@@ -305,13 +329,10 @@ function showChallenge() {
 window.addEventListener("load", () => { if (dlg.open) showChallenge(); });
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const fd = new FormData(form);
-  const body = { ...Object.fromEntries(fd), sponsor: fd.getAll("sponsor"), ...SOURCE };
-  if (!body.budget) delete body.budget;
-  if (!body.name?.trim() || !body.company?.trim() || !body.email?.includes("@")) { msg.textContent = "Name, company and email, please."; return; }
-  if (!body.sponsor.length) { msg.textContent = "Pick at least one thing you'd sponsor."; return; }
   const btn = form.querySelector("button[type=submit]");
   const body = Object.fromEntries(new FormData(form));
+  if (!body.budget?.trim()) delete body.budget;
+  if (!body.note?.trim()) delete body.note;
   if (!body["cf-turnstile-response"]) {
     msg.textContent = "Complete the Cloudflare check and try again.";
     return;
