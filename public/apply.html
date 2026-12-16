@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apply to hack · LOCALHOST</title>
-<meta name="description" content="Apply to hack at LOCALHOST, New York's Sovereign AI Hackathon. Saturday, November 7, 2026, 9 AM–7 PM at The School, Brooklyn.">
-<meta property="og:title" content="Apply to hack at LOCALHOST">
-<meta property="og:description" content="New York's Sovereign AI Hackathon. Saturday, November 7 at The School, Brooklyn. Beginners and elite hackers welcome.">
+<title>Apply to hack · LOCALHOST Edition 02 · Sat, Jan 23, 2027</title>
+<meta name="description" content="Apply to hack at LOCALHOST Edition 02, New York's Sovereign AI Hackathon. Sat, Jan 23, 2027 · 9 AM–7 PM ET · The School, 29 Nassau Ave, Brooklyn · 100 in-person + 100 remote.">
+<meta property="og:title" content="Apply to hack · LOCALHOST Edition 02 · Sat, Jan 23, 2027">
+<meta property="og:description" content="Apply to hack at LOCALHOST Edition 02, New York's Sovereign AI Hackathon. Sat, Jan 23, 2027 · 9 AM–7 PM ET · The School, 29 Nassau Ave, Brooklyn · 100 in-person + 100 remote.">
 <meta property="og:site_name" content="LOCALHOST">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://localhostai.nyc/apply">
@@ -54,7 +54,7 @@
   .foot { position: relative; z-index: 10; display: flex; gap: 22px; margin: 22px 0 28px; }
   .foot a { text-decoration: none; } .foot a:hover { color: var(--pri); }
   .foot { flex-wrap: wrap; justify-content: center; }
-  .host { display: inline-flex; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; }
+  .host { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; }
   @media (max-width: 640px) {
     .corner.tr, .ch .k { display: none; }
     .win { margin-top: 58px; }
@@ -71,18 +71,37 @@
 <div class="corner tr hud" id="clock">—</div>
 <main class="win" id="apply">
   <div class="ch"><span class="lk"></span><span class="f">localhost/apply</span><span class="k">key held on this machine</span><a class="x" href="/" aria-label="Back to localhost">×</a></div>
-  <div class="head"><h1>Apply to hack</h1><p class="when">Sat, Nov 7 · 9 AM–7 PM · The School, 29 Nassau Ave</p></div>
+  <div class="head"><h1>Apply to hack</h1><p class="when">Edition 02 · Sat, Jan 23, 2027 · 9 AM–7 PM ET · The School, 29 Nassau Ave, Brooklyn · 100 in-person + 100 remote</p></div>
   <form class="apf" id="apf">
-    <p class="note">Three fields, no questions. We read every one and confirm by email.</p>
+    <p class="note">We review applications on a rolling basis and email approved hackers a private Luma invite.</p>
     <label><span class="k">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
     <label><span class="k">GitHub</span><input name="github" required maxlength="300" placeholder="username or github.com/you" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <label><span class="k">X</span><input name="x" maxlength="300" placeholder="@handle (optional)" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><span class="k">How do you plan to join?</span>
+      <select name="attendance" required>
+        <option value="">Choose one</option>
+        <option value="in-person">In-person (Brooklyn)</option>
+        <option value="remote">Remote</option>
+        <option value="not-sure">Not sure yet</option>
+      </select>
+    </label>
+    <label><span class="k">X handle (optional)</span><input name="x" maxlength="300" placeholder="@handle" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><span class="k">Shipped or building (optional)</span>
+      <textarea name="building" rows="2" placeholder="Repos, links, or what you want to hack on"></textarea>
+    </label>
+    <label><span class="k">Feb &amp; Mar editions (optional)</span>
+      <select name="series">
+        <option value="">Select (optional)</option>
+        <option value="yes">Yes, keep me posted</option>
+        <option value="maybe">Maybe</option>
+        <option value="no">Just Jan 23</option>
+      </select>
+    </label>
     <input type="text" name="field_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-    <div class="cf-turnstile" data-action="localhost-hacker" data-theme="dark" data-size="flexible" data-appearance="interaction-only"></div>
+    <div class="cf-turnstile" data-action="localhost-2-hacker" data-theme="dark" data-size="flexible" data-appearance="interaction-only"></div>
     <div class="row2"><button class="b pri" type="submit">Apply</button><span class="msg" id="apmsg" role="status"></span></div>
   </form>
 </main>
-<nav class="foot hud"><a href="/">← localhost</a><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="host">Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a> &amp; <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a></span></nav>
+<nav class="foot hud"><a href="/">← localhost</a><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="host">Hosted by <span><a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></span></nav>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script type="module">
