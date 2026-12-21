@@ -54,7 +54,7 @@
   .foot { position: relative; z-index: 10; display: flex; gap: 22px; margin: 22px 0 28px; }
   .foot a { text-decoration: none; } .foot a:hover { color: var(--pri); }
   .foot { flex-wrap: wrap; justify-content: center; }
-  .host { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; }
+  .host { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; } .host a:has(canvas) { vertical-align: middle; }
   @media (max-width: 640px) {
     .corner.tr, .ch .k { display: none; }
     .win { margin-top: 58px; }
