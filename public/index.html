@@ -79,36 +79,38 @@
   .pin .cta { font-size: 12px; padding: 10px 14px; }
 
   /* ---------- screen two: the last one, on one screen ---------- */
-  .last { min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; padding: 84px var(--pad) 0; scroll-snap-align: start; background: radial-gradient(90% 80% at 100% 100%, #2a0a47 0, #12071f 38%, var(--void) 70%); }
+  .last { min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; padding: 76px var(--pad) 0; scroll-snap-align: start; background: radial-gradient(90% 80% at 100% 100%, #2a0a47 0, #12071f 38%, var(--void) 70%); }
+  .stage { width: min(100%, max(640px, (100vh - 336px) * 3.556)); margin: auto; }
+  .lhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
   .tag { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--hot); }
-  .last h2 { margin-top: 10px; font: 400 clamp(26px, 3.6vw, 44px)/1.1 var(--mono); letter-spacing: .01em; color: var(--hi); }
-  .last > .tag { margin-top: auto; }
-  .room { --side: clamp(280px, 27vw, 420px); margin-top: clamp(16px, 2.4vh, 28px); display: flex; gap: 14px; }
-  .mon { flex: none; width: min(100% - var(--side) - 14px, (100vh - 284px) * 16 / 9); min-width: 420px; }
-  #reel { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; background: #0b0613; border: 1px solid var(--line); }
-  .day { list-style: none; display: flex; gap: 6px; margin-top: 10px; }
-  .day li { flex: 1; min-width: 0; }
-  .day button { --p: 0; position: relative; display: block; width: 100%; padding: 12px 0 2px; border: 0; background: none; color: var(--lo); font: 11px var(--mono); letter-spacing: .12em; text-align: left; cursor: pointer; }
-  .day button::before, .day button::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--line); }
-  .day button::after { background: var(--hot); transform-origin: 0 50%; transform: scaleX(var(--p)); box-shadow: 0 0 10px rgba(255,179,20,.5); }
-  .day button:hover, .day button.on { color: var(--hi); }
-  .side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .counts { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 14px; }
-  .counts div { display: flex; flex-direction: column; justify-content: center; padding: 12px 22px; border: 1px solid var(--line); background: rgba(11,6,19,.72); }
-  .counts b { font: 400 clamp(33px, min(4.4vw, 7.4vh), 66px)/1 var(--mono); color: var(--hot); text-shadow: 0 0 22px rgba(255,179,20,.3); }
-  .counts span { margin-top: 8px; font: 500 15px/1.4 var(--read); color: var(--hi); }
-  .see { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; border: 1px solid var(--hot); background: rgba(11,6,19,.72); color: var(--hot); text-decoration: none; transition: box-shadow .16s ease-out, transform .08s; }
+  .last h2 { margin-top: 10px; font: 400 clamp(26px, 3.4vw, 44px)/1.1 var(--mono); letter-spacing: .01em; color: var(--hi); white-space: nowrap; }
+  .counts { list-style: none; display: flex; gap: clamp(22px, 3.2vw, 52px); }
+  .counts li { display: flex; flex-direction: column; }
+  .counts b { font: 400 clamp(26px, 3.4vw, 44px)/1 var(--mono); color: var(--hot); text-shadow: 0 0 22px rgba(255,179,20,.3); }
+  .counts span { margin-top: 7px; font: 500 13px/1.3 var(--read); color: var(--hi); white-space: nowrap; }
+  .wall { display: block; width: 100%; aspect-ratio: 1920 / 540; margin-top: clamp(14px, 2.2vh, 24px); object-fit: cover; background: #0b0613 url("/img/ed1/wall-desk.jpg") center / cover; }
+  .wins { list-style: none; margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .won, .see { height: 100%; border: 1px solid var(--line); background: rgba(11,6,19,.72); color: inherit; text-decoration: none; transition: box-shadow .16s ease-out, transform .08s; }
+  .won { display: flex; align-items: center; }
+  .shot { flex: none; width: 50%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b0613; }
+  .tx { display: block; min-width: 0; padding: 6px 14px; }
+  .tx b { display: block; font: 400 clamp(13px, 1.2vw, 17px)/1.25 var(--mono); color: var(--hi); }
+  .tx i { display: block; margin-top: 7px; font: normal clamp(13px, 1.2vw, 17px) var(--mono); color: var(--hot); text-shadow: 0 0 16px rgba(255,179,20,.3); }
+  .won:hover { border-color: var(--acid); }
+  .won:hover .tx b { color: var(--acid); }
+  .see { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 18px; border-color: var(--hot); color: var(--hot); }
   .see b { font: 400 16px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
-  .see span { font: 500 14px/1.4 var(--read); color: var(--hi); }
+  .see span { font: 500 13px/1.4 var(--read); color: var(--hi); }
   .see:hover { background: var(--hot); color: var(--ink); box-shadow: 0 0 34px rgba(255,179,20,.36); }
   .see:hover span { color: var(--ink); }
-  .see:active { transform: translateY(2px); }
-  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 20px 0 22px; }
+  .won:active, .see:active { transform: translateY(2px); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 18px 0 20px; }
   .foot a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
   .foot a:hover { color: var(--acid); }
   .foot .sep { opacity: .4; }
   .foot canvas { width: 18px; height: 18px; display: block; }
 
+  @media (max-width: 1100px) { .wide { display: none !important; } .shot { width: 42%; } }
   @media (max-width: 760px) {
     .hero { cursor: default; }
     .bar { padding-top: 12px; }
@@ -126,30 +128,32 @@
     .pin .w { display: none; }
     .pin .cta { flex: 1; text-align: center; padding: 12px 4px; letter-spacing: .06em; }
 
-    .last { padding: 72px 0 0; }
-    .last > .tag, .last > h2 { padding: 0 var(--pad); }
-    .last > .tag { margin-top: 0; }
-    .tag .wide { display: none; }
-    .last h2 { margin-top: 8px; font-size: clamp(19px, 6.2vw, 28px); letter-spacing: 0; white-space: nowrap; }
-    .room { display: block; margin-top: 14px; }
-    .mon { width: auto; min-width: 0; }
-    #reel { border-width: 1px 0; }
-    .day { padding: 0 var(--pad); gap: 4px; }
-    .day button { font-size: 10px; letter-spacing: .04em; }
-    .side { padding: 14px var(--pad) 0; gap: 10px; }
-    .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .counts div { padding: 11px 6px 10px 9px; }
-    .counts b { font-size: clamp(16px, 5.8vw, 26px); }
-    .counts span { margin-top: 6px; font-size: 12px; line-height: 1.35; }
-    .see { padding: 15px 14px; }
+    .last { padding-top: 64px; }
+    .stage { width: 100%; margin: 0; }
+    .lhead { display: block; }
+    .last h2 { margin-top: 7px; font-size: clamp(19px, 6.2vw, 28px); letter-spacing: 0; }
+    .counts { margin-top: 9px; gap: 0; justify-content: space-between; }
+    .counts li { flex-direction: row; align-items: baseline; gap: 6px; }
+    .counts b { font-size: clamp(16px, 5vw, 22px); }
+    .counts span { margin-top: 0; font-size: 11px; }
+    .wall { width: calc(100% + 2 * var(--pad)); max-width: none; margin: 10px calc(-1 * var(--pad)) 0; aspect-ratio: 640 / 452; background-image: url("/img/ed1/wall-phone.jpg"); }
+    .wins { margin-top: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .won { display: block; position: relative; }
+    .shot { display: block; width: 100%; }
+    .tx { padding: 6px 5px 7px; }
+    .tx b { font-size: clamp(9px, 2.85vw, 12px); white-space: nowrap; }
+    .tx i { position: absolute; top: 0; right: 0; margin: 0; padding: 3px 5px; font-size: 11px; background: rgba(5,3,9,.86); text-shadow: none; }
+    .wins .all { grid-column: 1 / -1; }
+    .see { padding: 12px 14px; align-items: center; }
     .see b { font-size: 14px; }
-    .foot { padding: 14px var(--pad) 16px; gap: 4px 10px; font-size: 10px; }
+    .see span { display: none; }
+    .foot { margin-top: auto; padding: 10px 0 12px; gap: 4px 10px; font-size: 10px; letter-spacing: .1em; }
   }
   /* tall phones: the two buttons stack; short ones: the second line of copy gives way */
   @media (max-width: 760px) and (min-height: 700px) { .go .cta { flex-basis: 100%; font-size: 15px; letter-spacing: .09em; } .lead { padding-top: 18px; } .facts { margin-top: 20px; } .go { margin-top: 22px; } }
   @media (max-width: 760px) and (max-height: 610px) { .how { display: none; } }
-  @media (min-width: 761px) and (max-height: 760px) { .lead { padding-top: 10px; padding-bottom: 10px; } .say { margin-top: 12px; } .facts, .go { margin-top: 16px; } #word { max-width: min(100%, 150vh); } .last { padding-top: 66px; } .last h2 { font-size: clamp(22px, 4.6vh, 33px); } .foot { padding: 12px 0 14px; } .counts span { margin-top: 4px; font-size: 13px; } .see { padding: 12px 18px; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pin, .cta, .see { transition: none; } .cue i { animation: none; } }
+  @media (min-width: 761px) and (max-height: 760px) { .lead { padding-top: 10px; padding-bottom: 10px; } .say { margin-top: 12px; } .facts, .go { margin-top: 16px; } #word { max-width: min(100%, 150vh); } .last { padding-top: 64px; } .last h2, .counts b { font-size: clamp(22px, 4.6vh, 33px); } .foot { padding: 10px 0 12px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pin, .cta, .see, .won { transition: none; } .cue i { animation: none; } }
 </style>
 </head>
 <body>
@@ -178,23 +182,27 @@
 </nav>
 
 <main class="last" id="last" aria-labelledby="last-h">
-  <p class="tag">Edition 01 · Sat, Nov 7, 2026<span class="wide"> · The School</span></p>
-  <h2 id="last-h">How the first one went</h2>
-  <div class="room">
-    <figure class="mon">
-      <video id="reel" muted loop playsinline preload="none" poster="/img/ed1/reel.jpg" aria-label="The room on Nov 7 through the house camera, six moments from 11:59 to 16:28"></video>
-      <ol class="day" id="day" aria-label="Moments of the day"><li><button type="button" aria-label="Jump to 11:59 on Nov 7">11:59</button></li><li><button type="button" aria-label="Jump to 12:07 on Nov 7">12:07</button></li><li><button type="button" aria-label="Jump to 13:27 on Nov 7">13:27</button></li><li><button type="button" aria-label="Jump to 14:15 on Nov 7">14:15</button></li><li><button type="button" aria-label="Jump to 14:47 on Nov 7">14:47</button></li><li><button type="button" aria-label="Jump to 16:28 on Nov 7">16:28</button></li></ol>
-    </figure>
-    <div class="side">
-      <div class="counts">
-        <div><b>52</b><span>hackers in the room</span></div>
-        <div><b>27</b><span>projects submitted</span></div>
-        <div><b>$7,750</b><span>awarded to 10 teams</span></div>
+  <div class="stage">
+    <div class="lhead">
+      <div>
+        <p class="tag">Edition 01 · Sat, Nov 7, 2026<span class="wide"> · The School</span></p>
+        <h2 id="last-h">How the first one went</h2>
       </div>
-      <a class="see" href="/winners"><b>See what won</b><span>The 10 winning teams and their demos</span></a>
+      <ul class="counts">
+        <li><b>52</b><span>hackers<span class="wide"> in the room</span></span></li>
+        <li><b>27</b><span>projects<span class="wide"> submitted</span></span></li>
+        <li><b>$7,750</b><span>awarded<span class="wide"> to 10 teams</span></span></li>
+      </ul>
     </div>
+    <video class="wall" id="wall" muted loop playsinline preload="none" aria-label="Five views of the room on Nov 7 through the house camera, from 11:59 to 16:28"></video>
+    <ul class="wins">
+      <li><a class="won" href="/winners#project-b10de1b28098"><video class="shot" muted loop playsinline preload="none" poster="/img/ed1/win-query-sharding.jpg" data-src="/img/ed1/win-query-sharding.mp4" aria-hidden="true" tabindex="-1"></video><span class="tx"><b>Query Sharding</b><i>$1,000</i></span></a></li>
+      <li><a class="won" href="/winners#project-8dc16692ff4f"><video class="shot" muted loop playsinline preload="none" poster="/img/ed1/win-fightroom.jpg" data-src="/img/ed1/win-fightroom.mp4" aria-hidden="true" tabindex="-1"></video><span class="tx"><b>Fightroom</b><i>$1,375</i></span></a></li>
+      <li><a class="won" href="/winners#project-23f103bf2e11"><video class="shot" muted loop playsinline preload="none" poster="/img/ed1/win-pillspark.jpg" data-src="/img/ed1/win-pillspark.mp4" aria-hidden="true" tabindex="-1"></video><span class="tx"><b>PillSpark</b><i>$1,000</i></span></a></li>
+      <li class="all"><a class="see" href="/winners"><b>See what won</b><span>All 10 winning teams and their demos</span></a></li>
+    </ul>
   </div>
-  <footer class="foot hud"><a href="/edition-1">Edition 01 archive</a><span class="sep">·</span><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="sep">·</span><span>Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></footer>
+  <footer class="foot hud"><a href="/edition-1">Edition 01 archive</a><span class="sep">·</span><a class="wide" href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="sep wide">·</span><span>Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></footer>
 </main>
 
 <script type="module">
@@ -209,31 +217,25 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = document.getElementById("top");
 const t = thermal(document.getElementById("c"), { block: 5 });
 
-// ---------- the Nov 7 reel: six 4 s moments in one file, the day bar shows and sets which ----------
-const reel = document.getElementById("reel"), day = [...document.querySelectorAll("#day button")], SEG = 4;
-const reelSrc = matchMedia("(max-width: 760px)").matches ? "/img/ed1/reel-640.mp4" : "/img/ed1/reel-1280.mp4";
-const mark = () => {
-  const at = reel.currentTime || 0, i = Math.min(day.length - 1, Math.floor(at / SEG));
-  day.forEach((b, k) => { b.classList.toggle("on", k === i); b.style.setProperty("--p", k < i ? 1 : k === i ? Math.min(1, (at - i * SEG) / SEG) : 0); });
-};
-mark();
-(function run() { if (!reel.paused) mark(); requestAnimationFrame(run); })();
-reel.addEventListener("seeked", mark);
-// This host answers every Range request with the whole file, which iPhone Safari will not play and
-// no browser can seek in. So the reel (0.6 MB on a phone) is fetched once and played from memory.
-let loading = null, onScreen = false;
-const load = () => loading || (loading = fetch(reelSrc)
-  .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
-  .then((blob) => new Promise((done) => { reel.addEventListener("loadedmetadata", done, { once: true }); reel.src = URL.createObjectURL(blob); }))
-  .catch(() => { reel.src = reelSrc; }));
-day.forEach((b, i) => b.addEventListener("click", () => load().then(() => {
-  reel.currentTime = i * SEG + .05;
-  if (!still) reel.play().catch(() => {});
-})));
-if (!still) new IntersectionObserver(([e]) => {
-  onScreen = e.isIntersecting;
-  if (onScreen) load().then(() => { if (onScreen) reel.play().catch(() => {}); }); else reel.pause();
-}, { rootMargin: "160px 0px" }).observe(reel);
+// ---------- Nov 7 on screen two: the camera wall (five feeds in one file) and three demo previews ----------
+// This host answers every Range request with the whole file, which iPhone Safari will not play.
+// The clips are small (0.1 to 0.8 MB), so each is fetched once and played from memory.
+const wall = document.getElementById("wall");
+wall.dataset.src = matchMedia("(max-width: 760px)").matches ? "/img/ed1/wall-phone.mp4" : "/img/ed1/wall-desk.mp4";
+if (!still) {
+  const clips = new Map();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target, c = clips.get(v) || clips.set(v, {}).get(v);
+    c.on = e.isIntersecting;
+    if (!c.on) return v.pause();
+    c.ready = c.ready || fetch(v.dataset.src)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+      .then((blob) => new Promise((done) => { v.addEventListener("loadeddata", done, { once: true }); v.src = URL.createObjectURL(blob); }))
+      .catch(() => { v.src = v.dataset.src; });
+    c.ready.then(() => { if (c.on) v.play().catch(() => {}); });
+  }), { rootMargin: "160px 0px" });
+  document.querySelectorAll("#last video").forEach((v) => io.observe(v));
+}
 
 // ---------- the two buttons stay in reach after screen one ----------
 const pin = document.getElementById("pin");
