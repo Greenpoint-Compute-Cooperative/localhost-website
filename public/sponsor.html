@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sponsor LOCALHOST · January 2027</title>
-<meta name="description" content="Sponsor the next LOCALHOST, January 2027.">
-<meta property="og:title" content="Sponsor the next LOCALHOST">
-<meta property="og:description" content="January 2027. Register your interest.">
+<title>Sponsor LOCALHOST · Edition 02 · Sat, Jan 23, 2027</title>
+<meta name="description" content="Meet 100 in-person + 100 remote builders. Sat, Jan 23, 2027 · 9 AM–7 PM ET · The School, 29 Nassau Ave, Brooklyn. Sponsor Edition 02 or get 10% off the Jan, Feb &amp; Mar series.">
+<meta property="og:title" content="Sponsor LOCALHOST · Edition 02 · Sat, Jan 23, 2027">
+<meta property="og:description" content="Meet 100 in-person + 100 remote builders. Sat, Jan 23, 2027 · 9 AM–7 PM ET · The School, 29 Nassau Ave, Brooklyn. Sponsor Edition 02 or get 10% off the Jan, Feb &amp; Mar series.">
 <meta property="og:site_name" content="LOCALHOST">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://localhostai.nyc/sponsor">
@@ -23,10 +23,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://localhostai.nyc/apple-touch-icon.png">
 <meta name="theme-color" content="#0c0e11">
 <link rel="stylesheet" href="shared/base.css">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
   @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
   :root { --bg: #0c0e11; --panel: #12161b; --line: #2a3038; --hi: #f2f4f6; --mid: #a7b0ba; --lo: #6b747e; --read: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
   body { background: var(--bg); color: var(--hi); overflow-x: hidden; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
@@ -43,15 +44,94 @@
   .hero h1 { font-weight: normal; font-size: clamp(48px, 9vw, 136px); line-height: .9; letter-spacing: -.02em; }
   .hero h1 span { display: block; }
   .hero h1 .s { font-size: .42em; letter-spacing: .02em; color: var(--acid); margin-bottom: .2em; }
+  .hero p { margin-top: 28px; font: 500 clamp(17px, 1.7vw, 22px)/1.4 var(--read); max-width: 46ch; }
+  .hero p a { color: inherit; text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: .15em; } .hero p a:hover { color: var(--acid); }
+  .hero .when { margin-top: 18px; color: var(--mid); }
+  .hero .btn { display: inline-block; margin-top: 32px; }
   .hero .home { position: absolute; z-index: 3; top: 18px; left: 20px; color: var(--hi); text-decoration: none; padding: 6px 0; }
   .hero .home:hover { color: var(--acid); }
 
-  .formwrap { padding: 24px 0 100px; }
-  .card { max-width: 640px; border: 1px solid var(--acid); background: var(--panel); }
-  .card .dh { padding: 16px 20px; border-bottom: 1px solid var(--line); }
-  form { display: grid; gap: 18px; padding: 20px; }
-  label.f { display: grid; gap: 8px; }
-  input, textarea { font: 15px var(--read); padding: 12px; background: var(--bg); color: var(--hi); border: 1px solid var(--line); border-radius: 0; width: 100%; }
+  section { padding: 110px 0; }
+  h2 { font: 600 clamp(28px, 3.6vw, 44px)/1.1 var(--read); letter-spacing: -.01em; margin-bottom: 36px; }
+  .h2s { display: block; margin-top: 10px; font: 400 clamp(15px, 1.6vw, 19px)/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acid); }
+  .seek { padding-bottom: 0; }
+  .bands { display: grid; gap: 10px; }
+  .band { position: relative; display: grid; grid-template-columns: 120px 1fr auto; grid-template-rows: auto auto; column-gap: 24px; row-gap: 14px; align-items: end; padding: 34px 32px; min-height: 170px; overflow: hidden; text-decoration: none; color: var(--hi); border: 1px solid var(--line); isolation: isolate; }
+  .band canvas.bandheat { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; z-index: -2; opacity: .55; transition: opacity .35s; }
+  .band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,14,17,.92) 0%, rgba(12,14,17,.7) 45%, rgba(12,14,17,.25) 100%); transition: opacity .35s; }
+  .band:hover canvas.bandheat, .band.hot canvas.bandheat { opacity: 1; }
+  .band:hover::before, .band.hot::before { opacity: .75; }
+  .band:hover { border-color: var(--acid); }
+  .band .feed { grid-row: 1; grid-column: 1; align-self: start; color: rgba(255,255,255,.75); }
+  .band .feed .dot { color: #ff3b2f; }
+  .band .bname { grid-row: 1 / span 2; grid-column: 2; font-family: var(--mono); font-size: clamp(36px, 5.4vw, 76px); line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+  .band .chips { grid-row: 2; grid-column: 2 / span 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .band .chips i { font: 500 13px var(--read); font-style: normal; padding: 6px 10px; background: rgba(12,14,17,.7); border: 1px solid rgba(255,255,255,.18); }
+  .band:hover .chips i { border-color: rgba(200,255,0,.5); }
+  .band .go { grid-row: 1; grid-column: 3; align-self: start; font-size: 28px; color: var(--acid); transition: transform .25s; }
+  .band:hover .go { transform: translateX(6px); }
+  .band { grid-template-rows: auto auto; }
+  .band .bname { grid-row: 1; }
+  /* compact: the heading and all four bands fit one screen */
+  .seek { padding-top: 72px; }
+  .seek h2 { margin-bottom: 24px; }
+  .bands { grid-template-columns: 1fr 1fr; }
+  .band { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; row-gap: 10px; padding: 22px 24px; min-height: 0; align-items: start; }
+  .band .feed { grid-row: 1; grid-column: 1; }
+  .band .bname { grid-row: 2; grid-column: 1 / span 2; font-size: clamp(26px, 2.8vw, 40px); }
+  .band .chips { grid-row: 3; grid-column: 1 / span 2; gap: 6px; margin-top: 2px; }
+  .band .chips i { font-size: 12.5px; padding: 5px 8px; }
+  .band .go { grid-row: 1; grid-column: 2; font-size: 22px; }
+  .tap { display: none; margin-top: 12px; }
+  .ph.on img.alt { opacity: 1; }
+  .mbar { display: none; }
+
+  /* photos */
+  .venue { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: min(680px, 62vw); }
+  .ph { position: relative; overflow: hidden; background: #171b21; }
+  .ph:first-child { grid-row: span 2; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .5s; }
+  .ph img.alt { position: absolute; inset: 0; opacity: 0; }
+  .ph:hover img.alt { opacity: 1; }
+  .ph .cap { position: absolute; left: 14px; bottom: 12px; color: #fff; text-shadow: 0 1px 2px #000; }
+  .ph .rec { position: absolute; right: 14px; top: 12px; color: #ff3b2f; }
+
+  /* who you meet */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+  .cell { padding: 26px 24px 30px; border-right: 1px solid var(--line); }
+  .cell:last-child { border-right: 0; }
+  .cell h3 { margin-top: 12px; font: 600 19px/1.3 var(--read); }
+  .cell p { margin-top: 10px; font: 14.5px/1.6 var(--read); color: var(--mid); }
+
+  /* tiers */
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tier { display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; border: 1px solid var(--line); background: var(--panel); padding: 0; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .tier:hover, .tier:focus-visible { border-color: var(--acid); transform: translateY(-2px); outline: none; }
+  .tier.mystery { border: 1px dashed var(--acid); background: linear-gradient(180deg, rgba(200,255,0,.07), var(--panel) 45%); }
+  .tier.mystery .hd span { color: var(--acid); }
+  .tier.top { border-color: var(--acid); }
+  .tier .hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 22px 20px 18px; border-bottom: 1px solid var(--line); width: 100%; }
+  .tier .hd span:first-child { font-size: 24px; }
+  .tier .hd span:last-child { font-size: 13px; color: var(--mid); }
+  .tier ul { list-style: none; padding: 8px 20px 18px; flex: 1; width: 100%; }
+  .tier li { padding: 11px 0; border-bottom: 1px dashed var(--line); font: 14px/1.45 var(--read); display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .tier li:last-child { border-bottom: 0; }
+  .tier li::before { content: "+"; color: var(--acid); }
+  .tier .pick { padding: 12px 20px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mid); width: 100%; }
+  .tier:hover .pick, .tier.mystery .pick { color: var(--acid); }
+  @media (max-width: 1080px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+
+  .end { text-align: center; padding: 40px 0 120px; }
+  .end .btn { font-size: 16px; padding: 20px 30px; }
+
+  /* interest form */
+  dialog { margin: auto; width: min(560px, calc(100vw - 32px)); background: var(--panel); color: var(--hi); border: 1px solid var(--acid); padding: 0; }
+  dialog::backdrop { background: rgba(5, 3, 9, .75); }
+  .dh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .dh button { font: inherit; color: var(--mid); background: none; border: 0; cursor: pointer; font-size: 18px; }
+  form { display: grid; gap: 16px; padding: 20px; }
+  label.f { min-width: 0; display: grid; gap: 8px; }
+  input, textarea { min-width: 0; font: 15px var(--read); padding: 12px; background: var(--bg); color: var(--hi); border: 1px solid var(--line); border-radius: 0; }
   input:focus, textarea:focus { outline: 1px solid var(--acid); border-color: var(--acid); }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .opts label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); font: 14px var(--read); cursor: pointer; }
@@ -60,21 +140,44 @@
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
   .row2 { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .msg { font: 14px var(--read); color: var(--mid); }
+  dialog form { max-height: calc(100svh - 120px); overflow: auto; }
   .sent { display: none; padding: 20px; font: 15px var(--read); color: var(--acid); }
 
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 40px; }
   footer a { text-decoration: none; } footer a:hover { color: var(--acid); }
-  .host { display: inline-flex; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; }
+  .host { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; } .host a { display: inline-flex; align-items: center; gap: 7px; } .host canvas { width: 18px; height: 18px; display: block; } .host a:has(canvas) { vertical-align: middle; }
 
   @media (max-width: 860px) {
     .wrap { padding: 0 18px; }
-    .hero { min-height: 38svh; padding-bottom: 28px; }
+    .hero { padding-top: 64px; min-height: 92svh; align-items: flex-end; padding-bottom: 64px; }
     .hero h1 { font-size: 15.6vw; }
     .hero h1 .s { font-size: .4em; }
-    .formwrap { padding: 12px 0 72px; }
-    .card { margin: 0 -18px; border-left: 0; border-right: 0; }
+    .hero p { font-size: 18px; margin-top: 20px; }
+    .hero .btn { display: block; width: 100%; text-align: center; margin-top: 28px; }
+    h2 { margin-bottom: 24px; }
+    section { padding: 72px 0; }
+    section.seek { padding-top: 40px; }
+    .bands { grid-template-columns: 1fr; }
+    .band { grid-template-columns: 1fr auto; padding: 18px 16px; min-height: 0; row-gap: 10px; }
+    .band .feed { grid-column: 1; }
+    .band .bname { grid-row: 2; grid-column: 1 / span 2; font-size: 8vw; }
+    .band .chips { grid-row: 3; grid-column: 1 / span 2; }
+    .band .chips i { font-size: 11.5px; padding: 4px 7px; }
+    .band .go { grid-column: 2; }
+    .tap { display: block; }
+    .venue { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; height: auto; margin: 0 -18px; padding: 0 18px; scrollbar-width: none; }
+    .venue .ph { flex: 0 0 86%; aspect-ratio: 4 / 5; scroll-snap-align: center; } .ph:first-child { grid-row: auto; }
+    .grid3, .tiers { grid-template-columns: 1fr; }
+    .cell { padding: 20px 18px 22px; border-right: 0; border-bottom: 1px solid var(--line); } .cell:last-child { border-bottom: 0; }
+    .tier .hd { padding: 20px 18px 16px; } .tier ul { padding: 4px 18px 14px; } .tier .pick { padding: 12px 18px; }
+    .end { padding: 24px 18px 110px; } .end .btn { display: block; width: 100%; }
+    .mbar { display: block; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: rgba(12,14,17,.94); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s; }
+    .mbar.show { transform: none; }
+    .mbar .btn { display: block; width: 100%; text-align: center; padding: 14px; }
+    dialog { width: 100vw; max-width: 100vw; height: 100svh; max-height: 100svh; margin: 0; border: 0; }
     form { padding: 18px; }
     .row2 .btn { width: 100%; }
+    footer .wrap { padding-bottom: 90px; }
   }
 </style>
 </head>
@@ -84,65 +187,189 @@
   <canvas class="thermal" id="c"></canvas>
   <a class="home k" href="/">← LOCALHOST</a>
   <div class="wrap">
-    <h1><span class="s">Sponsor the next</span><span>LOCALHOST</span></h1>
-    <div class="k" style="margin-top:18px;color:var(--mid)">January 2027</div>
+    <h1><span class="s">Sponsor</span><span>LOCALHOST</span></h1>
+    <p>Meet 100 in-person + 100 remote builders at <a href="https://theschool.nyc" target="_blank" rel="noopener">The School</a>. Sponsor Edition 02 or all three events in January, February and March.</p>
+    <div class="when k">Sat, Jan 23, 2027 · 9 AM–7 PM ET · 29 Nassau Ave, Brooklyn</div>
+    <button class="btn acid" data-interest>Become a sponsor</button>
   </div>
 </div>
 
-<section class="formwrap"><div class="wrap">
-  <div class="card">
-    <div class="dh k">Register interest</div>
-    <form id="form" novalidate>
-      <label class="f"><span class="k">Your name</span><input name="name" required maxlength="160" autocomplete="name"></label>
-      <label class="f"><span class="k">Company</span><input name="company" required maxlength="160" autocomplete="organization"></label>
-      <label class="f"><span class="k">Email</span><input name="email" type="email" required autocomplete="email"></label>
-      <div><span class="k">What you'd sponsor</span><div class="opts">
-        <label><input type="checkbox" name="sponsor" value="prize-track">Prize track</label>
-        <label><input type="checkbox" name="sponsor" value="food">Food</label>
-        <label><input type="checkbox" name="sponsor" value="compute-credits">Compute credits</label>
-        <label><input type="checkbox" name="sponsor" value="venue">Venue</label>
-        <label><input type="checkbox" name="sponsor" value="other">Other</label>
-      </div></div>
-      <div><span class="k">Budget range (optional)</span><div class="opts">
-        <label><input type="radio" name="budget" value="under-2k">Under $2k</label>
-        <label><input type="radio" name="budget" value="2k-5k">$2k–5k</label>
-        <label><input type="radio" name="budget" value="5k-10k">$5k–10k</label>
-        <label><input type="radio" name="budget" value="10k-plus">$10k+</label>
-        <label><input type="radio" name="budget" value="not-sure">Not sure yet</label>
-      </div></div>
-      <label class="f"><span class="k">Notes</span><textarea name="note" rows="3" maxlength="3000"></textarea></label>
-      <input type="text" name="field_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAFLsrU-_juvQUw02" data-action="localhost-jan-sponsor" data-theme="dark" data-size="flexible"></div>
-      <div class="row2"><button class="btn acid" type="submit">Send</button><span class="msg" id="msg" role="status"></span></div>
-    </form>
-    <p class="sent" id="sent">Got it. We'll be in touch.</p>
+<section class="seek"><div class="wrap">
+  <h2>Who we're looking for</h2>
+  <div class="bands">
+    <a class="band" href="#" data-interest>
+      <canvas class="bandheat"></canvas>
+      <span class="feed k"><span class="dot">●</span> FEED 01</span>
+      <span class="bname">Open-source AI</span>
+      <span class="chips"><i>Open-weight labs</i><i>Inference engines</i><i>Agent frameworks</i><i>Fine-tuning + eval tools</i><i>Dev tools</i></span>
+      <span class="go">→</span>
+    </a>
+    <a class="band" href="#" data-interest>
+      <canvas class="bandheat"></canvas>
+      <span class="feed k"><span class="dot">●</span> FEED 02</span>
+      <span class="bname">AI infrastructure</span>
+      <span class="chips"><i>Models</i><i>Inference + GPUs</i><i>Sandboxes</i><i>Memory</i><i>Multiplayer agents</i><i>Harnesses</i></span>
+      <span class="go">→</span>
+    </a>
+    <a class="band" href="#" data-interest>
+      <canvas class="bandheat"></canvas>
+      <span class="feed k"><span class="dot">●</span> FEED 03</span>
+      <span class="bname">Privacy</span>
+      <span class="chips"><i>Confidential compute</i><i>TEEs</i><i>FHE / MPC</i><i>Encrypted storage</i><i>Private inference</i></span>
+      <span class="go">→</span>
+    </a>
+    <a class="band" href="#" data-interest>
+      <canvas class="bandheat"></canvas>
+      <span class="feed k"><span class="dot">●</span> FEED 04</span>
+      <span class="bname">Formal verification</span>
+      <span class="chips"><i>Proof assistants</i><i>Verified code</i><i>Spec + testing tools</i><i>Agent safety</i></span>
+      <span class="go">→</span>
+    </a>
   </div>
 </div></section>
 
-<footer><div class="wrap k"><a href="/winners">← LOCALHOST · November 2026 winners</a><span class="host">Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a> &amp; <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a></span></div></footer>
+<section><div class="wrap">
+  <h2>The School<span class="h2s">New York's frontier tech hub</span></h2>
+  <div class="venue" id="photos"></div>
+  <p class="tap k">Tap a photo for the thermal view</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Who you meet</h2>
+  <div class="grid3">
+    <div class="cell"><div class="k">Agent builders</div><h3>Engineers shipping agent swarms, harnesses and memory</h3><p>The people who decide which SDKs, sandboxes and APIs the next generation of self-hosted agents runs on.</p></div>
+    <div class="cell"><div class="k">Model builders</div><h3>Engineers running open models on their own machines</h3><p>Local inference, fine-tuning and evals. They pick which models, runtimes and GPUs go into self-hosted stacks.</p></div>
+    <div class="cell"><div class="k">Researchers</div><h3>Privacy, cryptography and formal methods</h3><p>Confidential compute, encrypted inference, verified agents: the hard problems under "private by default."</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Tiers<span class="h2s">10% off for the 3-event series (Jan, Feb, Mar) · Flexible custom tiers available</span></h2>
+  <div class="tiers">
+    <button type="button" class="tier mystery" data-interest data-tier="custom">
+      <div class="hd"><span>???</span><span>$???</span></div>
+      <ul><li>Everything in ROOT</li><li>Anchor or co-host the series</li><li>Custom track, format or hardware activation</li><li>Want to go bigger? Tell us</li></ul>
+      <div class="pick">Inquire →</div>
+    </button>
+    <button type="button" class="tier top" data-interest data-tier="root">
+      <div class="hd"><span>ROOT</span><span>$20,000 / event</span></div>
+      <ul><li>Everything in SUDO</li><li>Top billing &amp; keynote</li><li>On-site booth</li><li>First look at the hiring pool</li><li>6 rep passes</li></ul>
+      <div class="pick">Select ROOT →</div>
+    </button>
+    <button type="button" class="tier" data-interest data-tier="sudo">
+      <div class="hd"><span>SUDO</span><span>$15,000 / event</span></div>
+      <ul><li>Everything in USER</li><li>Named prize track</li><li>2 judge seats</li><li>4 rep passes</li><li>30-min talk or workshop</li></ul>
+      <div class="pick">Select SUDO →</div>
+    </button>
+    <button type="button" class="tier" data-interest data-tier="user">
+      <div class="hd"><span>USER</span><span>$10,000 / event</span></div>
+      <ul><li>Logo on site &amp; signage</li><li>Stage shout-out</li><li>2 judge passes</li></ul>
+      <div class="pick">Select USER →</div>
+    </button>
+  </div>
+</div></section>
+
+<div class="end"><button class="btn acid" data-interest>Become a sponsor</button></div>
+
+<footer><div class="wrap k">
+  <span><a href="/edition-1">Edition 01 recap</a> &amp; <a href="/winners">winners →</a></span>
+  <a href="/">← LOCALHOST · Sat, Jan 23, 2027</a><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="host">Hosted by <span><a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></span></div></footer>
+
+<div class="mbar" id="mbar"><button class="btn acid" data-interest>Become a sponsor</button></div>
+
+<dialog id="dlg">
+  <div class="dh"><span class="k">Sponsor inquiry</span><button id="close" aria-label="close">×</button></div>
+  <form id="form">
+    <label class="f"><span class="k">Company</span><input name="company" required maxlength="160" autocomplete="organization"></label>
+    <label class="f"><span class="k">Your name</span><input name="name" required maxlength="160" autocomplete="name"></label>
+    <label class="f"><span class="k">Email</span><input name="email" type="email" required autocomplete="email"></label>
+    <div><span class="k" id="tier-label">Tier</span><div class="opts" role="radiogroup" aria-labelledby="tier-label">
+      <label><input type="radio" name="tier" value="custom" required>??? / Custom</label>
+      <label><input type="radio" name="tier" value="root">ROOT</label>
+      <label><input type="radio" name="tier" value="sudo">SUDO</label>
+      <label><input type="radio" name="tier" value="user">USER</label>
+    </div></div>
+    <div><span class="k" id="scope-label">Scope</span><div class="opts" role="radiogroup" aria-labelledby="scope-label">
+      <label><input type="radio" name="scope" value="single" required>Jan 23 only</label>
+      <label><input type="radio" name="scope" value="series">3-event series (10% off)</label>
+      <label><input type="radio" name="scope" value="not-sure">Not sure yet</label>
+    </div></div>
+    <label class="f"><span class="k">Custom budget range (optional)</span><input name="budget" maxlength="160" placeholder="e.g. $5k–$25k, prize bounty, compute credits"></label>
+    <label class="f"><span class="k">Anything else (optional)</span><textarea name="note" rows="3" maxlength="3000"></textarea></label>
+    <input type="text" name="field_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <div class="cf-turnstile" data-action="localhost-2-sponsor" data-theme="dark" data-size="flexible"></div>
+    <div class="row2"><button class="btn acid" type="submit">Send</button><span class="msg" id="msg" role="status"></span></div>
+  </form>
+  <p class="sent" id="sent">Got it. We'll be in touch within a day.</p>
+</dialog>
 
 <script type="module">
 import { thermal } from "./shared/thermal.js";
 import { cube } from "./shared/cube.js";
+import { FORMS_API, LOCAL } from "./shared/forms.js";
 import { SOURCE, convert } from "./shared/track.js";
 cube(document.getElementById("mark"));
 thermal(document.getElementById("c"), { block: 6 });
 
-// posts to GPCC Forms (form.theschool.nyc, form localhost-jan-sponsor), read on the results page
+const photos = document.getElementById("photos");
+const pick = [["leg1", "CAM 01 // HALL"], ["leg2", "CAM 02 // STAGE"], ["leg4", "CAM 03 // DOORS"]];
+photos.innerHTML = pick.map(([n, cap]) => `<div class="ph"><img src="img/school/${n}-mono.jpg" alt="The School, ${cap.split("// ")[1].toLowerCase()}"><img class="alt" src="img/school/${n}-thermal.jpg" alt=""><span class="rec k">● REC</span><span class="cap k">${cap}</span></div>`).join("");
+
+// each band is its own thermal feed; it heats up under the cursor
+document.querySelectorAll(".bandheat").forEach((c) => thermal(c, { block: 6, bodies: 4, mouseGain: 1.2 }));
+// on phones, the band in the middle of the screen runs hot
+if (matchMedia("(hover: none)").matches) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("hot", e.isIntersecting)), { rootMargin: "-40% 0px -40% 0px" });
+  document.querySelectorAll(".band").forEach((b) => io.observe(b));
+}
+// tap toggles the thermal view (no hover on phones)
+photos.addEventListener("click", (e) => { const ph = e.target.closest(".ph"); if (ph) ph.classList.toggle("on"); });
+// sticky button on phones once the hero's button scrolls away
+const mbar = document.getElementById("mbar"), heroBtn = document.querySelector(".hero .btn"), endBtn = document.querySelector(".end .btn");
+let heroGone = false, endSeen = false;
+const sync = () => mbar.classList.toggle("show", heroGone && !endSeen);
+new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; sync(); }).observe(heroBtn);
+new IntersectionObserver(([e]) => { endSeen = e.isIntersecting; sync(); }).observe(endBtn);
+
+const dlg = document.getElementById("dlg");
 const form = document.getElementById("form"), msg = document.getElementById("msg");
+document.querySelectorAll("[data-interest]").forEach((b) => b.addEventListener("click", (e) => {
+  e.preventDefault();
+  const tier = b.dataset.tier;
+  if (tier) {
+    const radio = form.querySelector(`input[name="tier"][value="${tier}"]`);
+    if (radio) radio.checked = true;
+  }
+  dlg.showModal();
+  showChallenge();
+}));
+document.getElementById("close").addEventListener("click", () => dlg.close());
+// posts to GPCC Forms (form.theschool.nyc)
+const challenge = form.querySelector(".cf-turnstile");
+let widget;
+function showChallenge() {
+  if (widget !== undefined || !window.turnstile) return;
+  widget = window.turnstile.render(challenge, {
+    sitekey: LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAFLsrU-_juvQUw02",
+    action: challenge.dataset.action, theme: "dark", size: challenge.clientWidth < 300 ? "compact" : "flexible",
+  });
+}
+window.addEventListener("load", () => { if (dlg.open) showChallenge(); });
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const fd = new FormData(form);
-  const body = { ...Object.fromEntries(fd), sponsor: fd.getAll("sponsor"), ...SOURCE };
-  if (!body.budget) delete body.budget;
-  if (!body.name?.trim() || !body.company?.trim() || !body.email?.includes("@")) { msg.textContent = "Name, company and email, please."; return; }
-  if (!body.sponsor.length) { msg.textContent = "Pick at least one thing you'd sponsor."; return; }
   const btn = form.querySelector("button[type=submit]");
+  const body = Object.fromEntries(new FormData(form));
+  if (!body.budget?.trim()) delete body.budget;
+  if (!body.note?.trim()) delete body.note;
+  if (!body["cf-turnstile-response"]) {
+    msg.textContent = "Complete the Cloudflare check and try again.";
+    return;
+  }
   btn.disabled = true; msg.textContent = "sending…";
   try {
-    const res = await fetch("https://form.theschool.nyc/api/f/localhost-jan-sponsor", {
+    const res = await fetch(FORMS_API + "/api/f/localhost-2-sponsor", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, ...SOURCE }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.fieldErrors ? Object.values(data.fieldErrors).join(" ") : data.error || "HTTP " + res.status);
@@ -150,7 +377,7 @@ form.addEventListener("submit", async (e) => {
     form.style.display = "none"; document.getElementById("sent").style.display = "block";
   } catch (err) {
     msg.textContent = err.message || "Something broke. Try again in a moment.";
-    window.turnstile?.reset();
+    window.turnstile?.reset(widget);
     btn.disabled = false;
   }
 });

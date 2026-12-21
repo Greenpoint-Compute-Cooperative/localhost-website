@@ -1,10 +1,11 @@
 /* The application form and its "packet delivered" state. Shared by index.html and apply.html.
    Expects the ciphertext theme tokens: --pg --fg --ln --pri --prifg --hi --mid --lo --read --mono. */
 .apf { display: grid; gap: 12px; font-family: var(--read); font-size: 14px; }
-.apf label { display: grid; gap: 6px; }
+.apf label { min-width: 0; display: grid; gap: 6px; }
 .apf .k { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--lo); }
-.apf input { font: 14px var(--read); padding: 10px; background: #000; color: var(--fg); border: 1px solid var(--ln); border-radius: 0; width: 100%; }
-.apf input:focus { outline: 1px solid var(--pri); border-color: var(--pri); }
+.apf :is(input, select, textarea) { min-width: 0; font: 14px var(--read); padding: 10px; background: #000; color: var(--fg); border: 1px solid var(--ln); border-radius: 0; width: 100%; }
+.apf textarea { resize: vertical; }
+.apf :is(input, select, textarea):focus { outline: 1px solid var(--pri); border-color: var(--pri); }
 .apf ::placeholder { color: var(--lo); opacity: 1; }
 .apf .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .apf .row2 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -12,6 +13,7 @@
 .apf .msg:empty { display: none; }
 .apf .note { font-size: 13px; color: var(--mid); }
 .apf .cf-turnstile:empty { display: none; }
+@media (max-width: 640px) { .apf :is(input, select, textarea) { font-size: 16px; } }
 /* success */
 .apf .done { font: 600 20px/1.35 var(--read); color: var(--pri); }
 .apf .lead { font-size: 16px; line-height: 1.5; color: var(--hi); }

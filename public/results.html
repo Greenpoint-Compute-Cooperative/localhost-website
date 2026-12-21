@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOCALHOST Results</title>
+<meta property="og:title" content="LOCALHOST Results">
+<meta property="og:description" content="Private event results for LOCALHOST organizers.">
+<meta property="og:site_name" content="LOCALHOST">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://localhostai.nyc/results">
+<meta property="og:image" content="https://localhostai.nyc/img/school/leg1-thermal.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The School, NYC, through a thermal camera">
+<meta name="twitter:image" content="https://localhostai.nyc/img/school/leg1-thermal.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="https://localhostai.nyc/icon-192.png" sizes="192x192" type="image/png">
@@ -66,18 +77,18 @@ const KEY = {"iterations":600000,"salt":"fjJY_Rj3HK5cPDXbfGRdMw","iv":"pDIU9abaQ
 // On localhost, read a local GPCC Forms (`npm run dev`, :8787, or ?api=<origin>).
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const API = (LOCAL ? (new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8787").replace(/\/+$/, "") : "https://form.theschool.nyc") + "/api/f/";
-const FORMS = [["localhost-jan-sponsor", "Sponsors, January 2027"], ["localhost-sponsor", "Sponsors"], ["localhost-hacker", "Hackers"], ["localhost-waitlist", "Waitlist"], ["localhost-checkin", "Check-ins"]];
+const FORMS = [["localhost-2-hacker", "Ed. 02 Hackers"], ["localhost-2-sponsor", "Ed. 02 Sponsors"], ["localhost-jan-sponsor", "Sponsors, January 2027"], ["localhost-sponsor", "Sponsors"], ["localhost-hacker", "Hackers"], ["localhost-waitlist", "Waitlist"], ["localhost-checkin", "Check-ins"]];
 const INFO = "gpcc-forms results v1";
-const LONG = new Set(["note", "build", "built", "why"]);
+const LONG = new Set(["note", "building", "build", "built", "why"]);
 // Referral codes: hacker rows carry their own code; hacker + waitlist rows carry the code they came in through.
-const ISSUES = "localhost-hacker";
-const REFERRED = new Set(["localhost-hacker", "localhost-waitlist"]);
+const ISSUES = new Set(["localhost-hacker", "localhost-2-hacker"]);
+const REFERRED = new Set(["localhost-hacker", "localhost-waitlist", "localhost-2-hacker", "localhost-2-sponsor"]);
 const byCode = new Map(); // code -> applicant name
 // Forms that email: each row says whether Resend took the email to you and the note to the applicant
 // (notified / confirmed; absent = not attempted or from before 2026-10-22).
-const MAILS = new Set(["localhost-hacker", "localhost-sponsor", "localhost-jan-sponsor"]);
+const MAILS = new Set(["localhost-hacker", "localhost-sponsor", "localhost-jan-sponsor", "localhost-2-hacker", "localhost-2-sponsor"]);
 // Forms that store where the visitor came from (r.source: utm tags, gclid/twclid, referrer, landing).
-const SOURCED = new Set(["localhost-hacker", "localhost-sponsor", "localhost-jan-sponsor"]);
+const SOURCED = new Set(["localhost-hacker", "localhost-sponsor", "localhost-jan-sponsor", "localhost-2-hacker", "localhost-2-sponsor"]);
 // When sources started being recorded (unix seconds): later rows without one came in direct.
 const SOURCE_SINCE = 1792811444;
 // One label per row: the utm source/campaign, else the ad that was clicked, else the referring site.
@@ -133,7 +144,7 @@ const notifiedCell = (r) => `<td class="mail" title="Email to you / note to the 
 
 function csv(slug, data) {
   const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
-  const iss = slug === ISSUES, refd = REFERRED.has(slug), mails = MAILS.has(slug), srcd = SOURCED.has(slug);
+  const iss = ISSUES.has(slug), refd = REFERRED.has(slug), mails = MAILS.has(slug), srcd = SOURCED.has(slug);
   const head = ["Received", "Ref", ...data.form.fields.map((f) => f.label), ...(iss ? ["Code"] : []), ...(refd ? ["Referred by", "Same IP as referrer"] : []), ...(mails ? ["Notified you", "Notified applicant"] : []), ...(srcd ? ["Came from", "Ad click", "Landing"] : [])];
   const lines = [head.map(q).join(","), ...data.rows.map((r) => [new Date(r.at * 1000).toISOString(), r.ref, ...data.form.fields.map((f) => r.answers[f.name]), ...(iss ? [r.code] : []), ...(refd ? [referrer(r.referredBy), r.sameIp ? "yes" : ""] : []), ...(mails ? [mark(r.notified), mark(r.confirmed)] : []), ...(srcd ? [channel(r.source), r.source?.gclid ? "google" : r.source?.twclid ? "x" : "", r.source?.landing] : [])].map(q).join(","))];
   return new Blob([lines.join("\n")], { type: "text/csv" });
@@ -142,8 +153,8 @@ function csv(slug, data) {
 function render(slug, title, data) {
   const s = document.createElement("section");
   const rows = data.rows;
-  const iss = slug === ISSUES, refd = REFERRED.has(slug), mails = MAILS.has(slug), srcd = SOURCED.has(slug);
-  if (iss) for (const r of rows) if (r.code) byCode.set(r.code, r.answers.name || "?");
+  const iss = ISSUES.has(slug), refd = REFERRED.has(slug), mails = MAILS.has(slug), srcd = SOURCED.has(slug);
+  if (iss) for (const r of rows) if (r.code) byCode.set(r.code, r.answers.name || r.answers.github || "?");
   const extraHead = (iss ? "<th>Code</th>" : "") + (refd ? "<th>Referred by</th>" : "") + (mails ? '<th title="Email to you / note to the applicant">Notified</th>' : "") + (srcd ? '<th title="utm tags, ad click or referring site of the visit that brought them">Came from</th>' : "");
   const extra = (r) => (iss ? `<td>${esc(r.code ?? "")}</td>` : "") + (refd ? `<td>${esc(referrer(r.referredBy))}${r.sameIp ? ` <span class="bad" title="Posted from the same IP as the referrer: possible self-referral">⚠ ${SAME_IP}</span>` : ""}</td>` : "") + (mails ? notifiedCell(r) : "") + (srcd ? `<td>${esc(r.source ? channel(r.source) : "")}</td>` : "");
   s.innerHTML = `<div class="hd"><h2>${esc(title)}</h2><span class="n">${rows.length}</span><span class="sp"></span>${rows.length ? '<button class="ghost" type="button">Download CSV</button>' : ""}</div>` +
@@ -158,16 +169,16 @@ function render(slug, title, data) {
 }
 
 // Per referrer: code -> applicant, how many applications (and waitlist sign-ups) came through their link.
-function referrals(loaded) {
+function referrals(loaded, hacker = "localhost-hacker", waitlist = "localhost-waitlist") {
   const count = (slug) => { const m = new Map(); for (const r of loaded[slug]?.rows ?? []) if (r.referredBy) m.set(r.referredBy, (m.get(r.referredBy) ?? 0) + 1); return m; };
-  const apps = count("localhost-hacker"), wait = count("localhost-waitlist");
-  const same = new Map(); for (const slug of ["localhost-hacker", "localhost-waitlist"]) for (const r of loaded[slug]?.rows ?? []) if (r.referredBy && r.sameIp) same.set(r.referredBy, (same.get(r.referredBy) ?? 0) + 1);
+  const apps = count(hacker), wait = count(waitlist);
+  const same = new Map(); for (const slug of [hacker, waitlist]) for (const r of loaded[slug]?.rows ?? []) if (r.referredBy && r.sameIp) same.set(r.referredBy, (same.get(r.referredBy) ?? 0) + 1);
   const codes = [...new Set([...apps.keys(), ...wait.keys()])].sort((a, b) => (apps.get(b) ?? 0) - (apps.get(a) ?? 0) || (wait.get(b) ?? 0) - (wait.get(a) ?? 0));
   const s = document.createElement("section");
   s.innerHTML = `<div class="hd"><h2>Referrals</h2><span class="n">${codes.length}</span></div>` +
     (codes.length
-      ? `<div class="scroll"><table><thead><tr><th>Code</th><th>Applicant</th><th>Applications referred</th><th>Waitlist referred</th><th title="Referred sign-ups posted from the referrer's own IP: possible self-referral">Same IP</th></tr></thead><tbody>` +
-        codes.map((c) => `<tr><td>${esc(c)}</td><td>${esc(byCode.get(c) ?? "unknown")}</td><td>${apps.get(c) ?? 0}</td><td>${wait.get(c) ?? 0}</td><td>${same.get(c) ? `<span class="bad">⚠ ${same.get(c)}</span>` : "0"}</td></tr>`).join("") +
+      ? `<div class="scroll"><table><thead><tr><th>Code</th><th>Applicant</th><th>Applications referred</th>${waitlist ? "<th>Waitlist referred</th>" : ""}<th title="Referred sign-ups posted from the referrer's own IP: possible self-referral">Same IP</th></tr></thead><tbody>` +
+        codes.map((c) => `<tr><td>${esc(c)}</td><td>${esc(byCode.get(c) ?? "unknown")}</td><td>${apps.get(c) ?? 0}</td>${waitlist ? `<td>${wait.get(c) ?? 0}</td>` : ""}<td>${same.get(c) ? `<span class="bad">⚠ ${same.get(c)}</span>` : "0"}</td></tr>`).join("") +
         "</tbody></table></div>"
       : '<div class="empty">No referred applications yet.</div>');
   return s;
@@ -175,9 +186,9 @@ function referrals(loaded) {
 
 // Per channel: how many applications and sponsor forms each source brought (rows from before
 // 2026-10-22 carry no source and are left out).
-function sources(loaded) {
+function sources(loaded, hacker = "localhost-hacker", sponsor = "localhost-sponsor") {
   const tally = (slug) => { const m = new Map(); for (const r of loaded[slug]?.rows ?? []) if (r.source !== undefined || r.at >= SOURCE_SINCE) { const c = channel(r.source); m.set(c, (m.get(c) ?? 0) + 1); } return m; };
-  const apps = tally("localhost-hacker"), spons = tally("localhost-sponsor");
+  const apps = tally(hacker), spons = tally(sponsor);
   const keys = [...new Set([...apps.keys(), ...spons.keys()])].sort((a, b) => (apps.get(b) ?? 0) - (apps.get(a) ?? 0) || (spons.get(b) ?? 0) - (spons.get(a) ?? 0));
   const s = document.createElement("section");
   s.innerHTML = `<div class="hd"><h2>Sources</h2><span class="n">${keys.length}</span></div>` +
@@ -199,13 +210,32 @@ $("unlock").addEventListener("submit", async (e) => {
     const out = $("out"); out.replaceChildren(); byCode.clear();
     const loaded = {};
     for (const [slug, title] of FORMS) {
-      const r = await fetch(API + slug + "/results", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: k.token }), cache: "no-store" });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
-      loaded[slug] = await openSealed(k.priv, j);
-      out.append(render(slug, title, loaded[slug]));
+      try {
+        const r = await fetch(API + slug + "/results", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: k.token }), cache: "no-store" });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+        loaded[slug] = await openSealed(k.priv, j);
+        out.append(render(slug, title, loaded[slug]));
+      } catch (err) {
+        if (!slug.startsWith("localhost-2-")) throw err;
+        const warning = document.createElement("p");
+        warning.className = "msg bad";
+        warning.textContent = title + " unavailable (" + err.message + ").";
+        out.append(warning);
+      }
     }
     out.append(referrals(loaded), sources(loaded));
+    const hackers = "localhost-2-hacker", sponsors = "localhost-2-sponsor";
+    if (loaded[hackers]) {
+      const summary = referrals(loaded, hackers, null);
+      summary.querySelector("h2").prepend("Ed. 02 ");
+      out.append(summary);
+    }
+    if (loaded[hackers] && loaded[sponsors]) {
+      const summary = sources(loaded, hackers, sponsors);
+      summary.querySelector("h2").prepend("Ed. 02 ");
+      out.append(summary);
+    }
     // RSVPs (localhost-rsvp): latest answer per invite code. Codes map to people only in the private send folder.
     try {
       const r = await fetch(API + "localhost-rsvp/results", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: k.token }), cache: "no-store" });
