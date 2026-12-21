@@ -219,13 +219,20 @@ const mark = () => {
 mark();
 (function run() { if (!reel.paused) mark(); requestAnimationFrame(run); })();
 reel.addEventListener("seeked", mark);
-day.forEach((b, i) => b.addEventListener("click", () => {
-  if (!reel.src) reel.src = reelSrc;
-  const go = () => { reel.currentTime = i * SEG + .05; if (!still) reel.play().catch(() => {}); };
-  if (reel.readyState >= 1) go(); else reel.addEventListener("loadedmetadata", go, { once: true });
-}));
+// This host answers every Range request with the whole file, which iPhone Safari will not play and
+// no browser can seek in. So the reel (0.6 MB on a phone) is fetched once and played from memory.
+let loading = null, onScreen = false;
+const load = () => loading || (loading = fetch(reelSrc)
+  .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+  .then((blob) => new Promise((done) => { reel.addEventListener("loadedmetadata", done, { once: true }); reel.src = URL.createObjectURL(blob); }))
+  .catch(() => { reel.src = reelSrc; }));
+day.forEach((b, i) => b.addEventListener("click", () => load().then(() => {
+  reel.currentTime = i * SEG + .05;
+  if (!still) reel.play().catch(() => {});
+})));
 if (!still) new IntersectionObserver(([e]) => {
-  if (e.isIntersecting) { if (!reel.src) reel.src = reelSrc; reel.play().catch(() => {}); } else reel.pause();
+  onScreen = e.isIntersecting;
+  if (onScreen) load().then(() => { if (onScreen) reel.play().catch(() => {}); }); else reel.pause();
 }, { rootMargin: "160px 0px" }).observe(reel);
 
 // ---------- the two buttons stay in reach after screen one ----------
