@@ -27,21 +27,22 @@
   @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  /* acid is the thing to do now (Edition 02); amber is the heat already on record (Edition 01) */
   :root { --read: "IBM Plex Mono", ui-monospace, Menlo, monospace; --hi: #f4f2ee; --mid: #b3acbd; --lo: #7d7489; --line: #2b1f3d; --pad: clamp(18px, 4vw, 56px); }
   html, body { height: auto; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
   body { overflow-x: hidden; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 
-  /* ---------- first screen: the camera, the name, two buttons ---------- */
-  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; cursor: crosshair; isolation: isolate; }
+  /* ---------- screen one: the camera, the name, two buttons ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; cursor: crosshair; isolation: isolate; scroll-snap-align: start; }
   .hero canvas.thermal { position: absolute; z-index: -2; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(180deg, rgba(5,3,9,0) 62%, rgba(5,3,9,.8) 88%, var(--void) 100%), linear-gradient(90deg, rgba(5,3,9,.6) 0, rgba(5,3,9,.34) 42%, rgba(5,3,9,0) 78%); }
   .bar { display: flex; justify-content: space-between; gap: 16px; padding: 18px var(--pad) 0; line-height: 1.7; }
   .rec { color: #ff3b2f; }
   .bar .r { text-align: right; }
-  .lead { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 28px var(--pad) 36px; }
+  .lead { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px var(--pad); }
   .ed { font-size: clamp(13px, 1.6vw, 22px); letter-spacing: .06em; text-transform: uppercase; color: var(--hi); }
   .ed b { font-weight: normal; background: var(--acid); color: var(--ink); padding: 0 .4em; margin-right: .5em; }
   .ed .ny { letter-spacing: 0; }
@@ -52,14 +53,15 @@
   .facts a { color: inherit; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
   .facts a:hover { color: var(--acid); }
   .go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .cta { display: inline-block; font: 16px var(--mono); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; padding: 19px 30px; border: 1px solid var(--hi); color: var(--hi); background: rgba(5,3,9,.55); }
+  .cta { display: inline-block; font: 16px var(--mono); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; white-space: nowrap; padding: 19px 30px; border: 1px solid var(--hi); color: var(--hi); background: rgba(5,3,9,.55); transition: box-shadow .16s ease-out, transform .08s; }
   .cta:hover { background: var(--hi); color: var(--ink); }
-  .cta.hack { background: var(--acid); border-color: var(--acid); color: var(--ink); }
-  .cta.hack:hover { background: var(--hi); border-color: var(--hi); }
-  .prev { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; margin: 0 var(--pad); padding: 16px 0 20px; border-top: 1px dashed rgba(255,255,255,.28); color: var(--hi); text-decoration: none; font: 500 15px/1.5 var(--read); }
-  .prev .k { font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--hot); }
-  .prev .dn { margin-left: auto; font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-  .prev:hover .dn { color: var(--acid); }
+  .cta:active { transform: translateY(2px); }
+  .cta.hack { background: var(--acid); border-color: var(--acid); color: var(--ink); box-shadow: 0 0 0 rgba(200,255,0,0); }
+  .cta.hack:hover { background: var(--acid); box-shadow: 0 0 34px rgba(200,255,0,.42); }
+  .cue { align-self: center; display: flex; align-items: center; gap: 12px; padding: 14px 18px 22px; color: var(--hi); text-decoration: none; }
+  .cue i { font-style: normal; color: var(--hot); animation: nudge 1.8s ease-in-out infinite; }
+  .cue:hover { color: var(--hot); }
+  @keyframes nudge { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
   .reticle { position: fixed; z-index: 6; width: 120px; height: 150px; pointer-events: none; transform: translate(-50%, -50%); transition: opacity .25s; }
   .reticle i { position: absolute; width: 14px; height: 14px; border-color: rgba(255,255,255,.9); border-style: solid; }
   .reticle i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
@@ -69,78 +71,85 @@
   .reticle span { position: absolute; top: calc(100% + 6px); left: 0; white-space: nowrap; }
   .reticle.lost { opacity: 0; }
 
-  /* ---------- the two buttons, kept in reach once the first screen is gone ---------- */
+  /* ---------- the two buttons, kept in reach on screen two ---------- */
   .pin { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 10px var(--pad); background: rgba(5,3,9,.94); border-bottom: 1px solid var(--line); transform: translateY(-101%); transition: transform .18s ease-out; }
   .pin.show { transform: none; }
   .pin .w { margin-right: auto; font-size: 16px; letter-spacing: .04em; color: var(--hi); text-decoration: none; }
   .pin .w b { font-weight: normal; color: var(--acid); }
   .pin .cta { font-size: 12px; padding: 10px 14px; }
 
-  /* ---------- last time ---------- */
-  .last { padding: clamp(44px, 7vw, 96px) var(--pad) clamp(40px, 6vw, 80px); scroll-margin-top: 40px; }
+  /* ---------- screen two: the last one, on one screen ---------- */
+  .last { min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; padding: 84px var(--pad) 0; scroll-snap-align: start; background: radial-gradient(90% 80% at 100% 100%, #2a0a47 0, #12071f 38%, var(--void) 70%); }
   .tag { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--hot); }
-  .last h2 { margin-top: 12px; font: 400 clamp(26px, 4.4vw, 55px)/1.1 var(--mono); letter-spacing: .01em; color: var(--hi); }
-  .room { margin-top: clamp(22px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 14px; }
-  .cam { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0613; }
-  .counts { display: grid; grid-template-rows: repeat(3, 1fr); gap: 14px; }
-  .counts div { display: flex; flex-direction: column; justify-content: center; padding: 14px 22px; border: 1px solid var(--line); background: #0b0613; }
-  .counts b { font: 400 clamp(33px, 4.6vw, 66px)/1 var(--mono); color: var(--hot); }
+  .last h2 { margin-top: 10px; font: 400 clamp(26px, 3.6vw, 44px)/1.1 var(--mono); letter-spacing: .01em; color: var(--hi); }
+  .last > .tag { margin-top: auto; }
+  .room { --side: clamp(280px, 27vw, 420px); margin-top: clamp(16px, 2.4vh, 28px); display: flex; gap: 14px; }
+  .mon { flex: none; width: min(100% - var(--side) - 14px, (100vh - 284px) * 16 / 9); min-width: 420px; }
+  #reel { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; background: #0b0613; border: 1px solid var(--line); }
+  .day { list-style: none; display: flex; gap: 6px; margin-top: 10px; }
+  .day li { flex: 1; min-width: 0; }
+  .day button { --p: 0; position: relative; display: block; width: 100%; padding: 12px 0 2px; border: 0; background: none; color: var(--lo); font: 11px var(--mono); letter-spacing: .12em; text-align: left; cursor: pointer; }
+  .day button::before, .day button::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--line); }
+  .day button::after { background: var(--hot); transform-origin: 0 50%; transform: scaleX(var(--p)); box-shadow: 0 0 10px rgba(255,179,20,.5); }
+  .day button:hover, .day button.on { color: var(--hi); }
+  .side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .counts { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 14px; }
+  .counts div { display: flex; flex-direction: column; justify-content: center; padding: 12px 22px; border: 1px solid var(--line); background: rgba(11,6,19,.72); }
+  .counts b { font: 400 clamp(33px, min(4.4vw, 7.4vh), 66px)/1 var(--mono); color: var(--hot); text-shadow: 0 0 22px rgba(255,179,20,.3); }
   .counts span { margin-top: 8px; font: 500 15px/1.4 var(--read); color: var(--hi); }
-  .reel { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .cap { margin-top: 12px; font: 400 14px/1.5 var(--read); color: var(--lo); }
-
-  .last h3 { margin-top: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; font: 400 clamp(22px, 2.6vw, 33px)/1.15 var(--mono); color: var(--hi); }
-  .last h3 a, .more a { font: 500 15px/1.5 var(--read); color: var(--hi); text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.4); }
-  .last h3 a:hover, .more a:hover { color: var(--acid); text-decoration-color: currentColor; }
-  .wins { list-style: none; margin-top: 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 14px; }
-  .won { display: block; color: inherit; text-decoration: none; }
-  .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0613; border: 1px solid var(--line); }
-  .shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 0); transform: scale(var(--zoom, 1)); transform-origin: var(--from, 50% 0); }
-  .shot video { opacity: 0; transition: opacity .15s; }
-  .shot.on video { opacity: 1; }
-  .shot.none { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #0b0613 0 7px, #150a22 7px 8px); }
-  .shot.none span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--lo); }
-  .won:hover .shot, .won:focus-visible .shot { border-color: var(--acid); }
-  .nm { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 11px; font-size: 16px; color: var(--hi); }
-  .nm b { font-weight: normal; }
-  .nm i { font-style: normal; color: var(--hot); }
-  .won:hover .nm b { color: var(--acid); }
-  .ds { display: block; margin-top: 6px; font: 400 13px/1.5 var(--read); color: var(--mid); }
-  .aw { display: block; margin-top: 6px; font: 400 12px/1.45 var(--read); color: var(--lo); }
-  .more { margin-top: clamp(26px, 3.4vw, 44px); padding-top: 18px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px 34px; }
-
-  /* ---------- round two ---------- */
-  .again { padding: clamp(44px, 7vw, 100px) var(--pad); border-top: 1px solid var(--line); background: radial-gradient(120% 140% at 0 100%, #3a0a5c 0, #170830 34%, var(--void) 68%); }
-  .again h2 { font: 400 clamp(26px, 4.4vw, 55px)/1.1 var(--mono); color: var(--hi); }
-  .again h2 b { font-weight: normal; color: var(--acid); }
-  .again p { margin-top: 14px; font: 500 15px/1.5 var(--read); color: var(--hi); }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 22px var(--pad) 28px; border-top: 1px solid var(--line); }
+  .see { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; border: 1px solid var(--hot); background: rgba(11,6,19,.72); color: var(--hot); text-decoration: none; transition: box-shadow .16s ease-out, transform .08s; }
+  .see b { font: 400 16px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+  .see span { font: 500 14px/1.4 var(--read); color: var(--hi); }
+  .see:hover { background: var(--hot); color: var(--ink); box-shadow: 0 0 34px rgba(255,179,20,.36); }
+  .see:hover span { color: var(--ink); }
+  .see:active { transform: translateY(2px); }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 20px 0 22px; }
   .foot a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
   .foot a:hover { color: var(--acid); }
   .foot .sep { opacity: .4; }
   .foot canvas { width: 18px; height: 18px; display: block; }
 
-  @media (max-width: 1100px) { .wins { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .hero { cursor: default; }
+    .bar { padding-top: 12px; }
     .bar .r, .reticle { display: none; }
-    .lead { padding-top: 18px; padding-bottom: 26px; }
-    .facts { flex-direction: column; gap: 4px; font-size: 14px; }
-    .go { gap: 10px; }
-    .cta { flex: 1 1 100%; text-align: center; padding: 18px 12px; }
-    .prev .dn { margin-left: 0; flex-basis: 100%; }
-    .room { grid-template-columns: 1fr; }
-    .counts { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .counts div { padding: 12px 10px; }
-    .counts b { font-size: clamp(22px, 7.4vw, 33px); }
-    .counts span { font-size: 12px; }
-    .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
-    .nm { font-size: 14px; flex-wrap: wrap; gap: 0 8px; }
+    .lead { padding-top: 8px; padding-bottom: 8px; }
+    .ed { font-size: 12px; line-height: 1.5; }
+    .ed b { display: table; margin: 0 0 7px; }
+    #word { margin-top: 10px; }
+    .say { margin-top: 14px; font-size: clamp(19px, 5.6vw, 23px); }
+    .how { margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
+    .facts { margin-top: 16px; flex-direction: column; gap: 2px; font-size: 13.5px; }
+    .go { margin-top: 18px; gap: 10px; }
+    .go .cta { flex: 1 1 148px; text-align: center; font-size: 12px; letter-spacing: .06em; padding: 18px 4px; }
+    .cue { padding: 10px 18px 14px; }
     .pin .w { display: none; }
-    .pin .cta { flex: 1; }
+    .pin .cta { flex: 1; text-align: center; padding: 12px 4px; letter-spacing: .06em; }
+
+    .last { padding: 72px 0 0; }
+    .last > .tag, .last > h2 { padding: 0 var(--pad); }
+    .last > .tag { margin-top: 0; }
+    .tag .wide { display: none; }
+    .last h2 { margin-top: 8px; font-size: clamp(19px, 6.2vw, 28px); letter-spacing: 0; white-space: nowrap; }
+    .room { display: block; margin-top: 14px; }
+    .mon { width: auto; min-width: 0; }
+    #reel { border-width: 1px 0; }
+    .day { padding: 0 var(--pad); gap: 4px; }
+    .day button { font-size: 10px; letter-spacing: .04em; }
+    .side { padding: 14px var(--pad) 0; gap: 10px; }
+    .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .counts div { padding: 11px 6px 10px 9px; }
+    .counts b { font-size: clamp(16px, 5.8vw, 26px); }
+    .counts span { margin-top: 6px; font-size: 12px; line-height: 1.35; }
+    .see { padding: 15px 14px; }
+    .see b { font-size: 14px; }
+    .foot { padding: 14px var(--pad) 16px; gap: 4px 10px; font-size: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pin { transition: none; } }
+  /* tall phones: the two buttons stack; short ones: the second line of copy gives way */
+  @media (max-width: 760px) and (min-height: 700px) { .go .cta { flex-basis: 100%; font-size: 15px; letter-spacing: .09em; } .lead { padding-top: 18px; } .facts { margin-top: 20px; } .go { margin-top: 22px; } }
+  @media (max-width: 760px) and (max-height: 610px) { .how { display: none; } }
+  @media (min-width: 761px) and (max-height: 760px) { .lead { padding-top: 10px; padding-bottom: 10px; } .say { margin-top: 12px; } .facts, .go { margin-top: 16px; } #word { max-width: min(100%, 150vh); } .last { padding-top: 66px; } .last h2 { font-size: clamp(22px, 4.6vh, 33px); } .foot { padding: 12px 0 14px; } .counts span { margin-top: 4px; font-size: 13px; } .see { padding: 12px 18px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pin, .cta, .see { transition: none; } .cue i { animation: none; } }
 </style>
 </head>
 <body>
@@ -158,7 +167,7 @@
       <a class="cta" href="/sponsor">Apply to sponsor</a>
     </nav>
   </div>
-  <a class="prev" href="#last"><span class="k">Edition 01 · Nov 7, 2026</span><span>52 hackers in the room</span><span>27 projects submitted</span><span>$7,750 awarded</span><span class="dn">See how it went ↓</span></a>
+  <a class="cue hud" href="#last">Scroll to see the last one <i aria-hidden="true">↓</i></a>
 </header>
 <div class="reticle hud lost" id="ret" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="retlabel">SUBJECT 08 // 36.6°C</span></div>
 
@@ -168,82 +177,25 @@
   <a class="cta" href="/sponsor">Apply to sponsor</a>
 </nav>
 
-<main>
-  <section class="last" id="last" aria-labelledby="last-h">
-    <p class="tag">Edition 01 · Sat, Nov 7, 2026 · The School</p>
-    <h2 id="last-h">Here's how the first one went.</h2>
-    <div class="room">
-      <video class="cam" muted loop playsinline preload="none" poster="/img/ed1/cam-1415.jpg" data-src="/img/ed1/cam-1415.mp4" aria-label="Hackers at work at 14:15 on Nov 7, through the house camera"></video>
+<main class="last" id="last" aria-labelledby="last-h">
+  <p class="tag">Edition 01 · Sat, Nov 7, 2026<span class="wide"> · The School</span></p>
+  <h2 id="last-h">How the first one went</h2>
+  <div class="room">
+    <figure class="mon">
+      <video id="reel" muted loop playsinline preload="none" poster="/img/ed1/reel.jpg" aria-label="The room on Nov 7 through the house camera, six moments from 11:59 to 16:28"></video>
+      <ol class="day" id="day" aria-label="Moments of the day"><li><button type="button" aria-label="Jump to 11:59 on Nov 7">11:59</button></li><li><button type="button" aria-label="Jump to 12:07 on Nov 7">12:07</button></li><li><button type="button" aria-label="Jump to 13:27 on Nov 7">13:27</button></li><li><button type="button" aria-label="Jump to 14:15 on Nov 7">14:15</button></li><li><button type="button" aria-label="Jump to 14:47 on Nov 7">14:47</button></li><li><button type="button" aria-label="Jump to 16:28 on Nov 7">16:28</button></li></ol>
+    </figure>
+    <div class="side">
       <div class="counts">
         <div><b>52</b><span>hackers in the room</span></div>
         <div><b>27</b><span>projects submitted</span></div>
         <div><b>$7,750</b><span>awarded to 10 teams</span></div>
       </div>
+      <a class="see" href="/winners"><b>See what won</b><span>The 10 winning teams and their demos</span></a>
     </div>
-    <div class="reel">
-      <video class="cam" muted loop playsinline preload="none" poster="/img/ed1/cam-1207.jpg" data-src="/img/ed1/cam-1207.mp4" aria-label="The room at 12:07 on Nov 7, through the house camera"></video>
-      <video class="cam" muted loop playsinline preload="none" poster="/img/ed1/cam-1327.jpg" data-src="/img/ed1/cam-1327.mp4" aria-label="The room at 13:27 on Nov 7, through the house camera"></video>
-      <video class="cam" muted loop playsinline preload="none" poster="/img/ed1/cam-1447.jpg" data-src="/img/ed1/cam-1447.mp4" aria-label="The room at 14:47 on Nov 7, through the house camera"></video>
-      <video class="cam" muted loop playsinline preload="none" poster="/img/ed1/cam-1628.jpg" data-src="/img/ed1/cam-1628.mp4" aria-label="The room at 16:28 on Nov 7, through the house camera"></video>
-    </div>
-    <p class="cap">The room on Nov 7, through the house camera.</p>
-
-    <h3>What won <a href="/winners">All the winners, with demos</a></h3>
-    <ul class="wins">
-      <li><a class="won" href="/winners#project-8dc16692ff4f"><span class="shot" style="--zoom: 2.2; --from: 15% 9%; --at: 0 0"><img src="/videos/winners/fightroom.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/fightroom.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>Fightroom</b><i>$1,375</i></span>
-        <span class="ds">Analyzes UFC fights and evaluates potential bets.</span>
-        <span class="aw">Sovereign Agentic Organization</span></a></li>
-      <li><a class="won" href="/winners#project-b5888ccb675b"><span class="shot none"><span>demo not public yet</span></span>
-        <span class="nm"><b>Atelier</b><i>$1,375</i></span>
-        <span class="ds">An AI team for small boutiques, with campaign planning and simulated shopper testing.</span>
-        <span class="aw">Sovereign Agentic Organization</span></a></li>
-      <li><a class="won" href="/winners#project-23f103bf2e11"><span class="shot" style="--zoom: 1.3; --from: 40% 0"><img src="/videos/winners/pillspark.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/pillspark.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>PillSpark</b><i>$1,000</i></span>
-        <span class="ds">Turns faxed prescriptions into pharmacy orders for pharmacist review.</span>
-        <span class="aw">Most production-ready product + Superlinked</span></a></li>
-      <li><a class="won" href="/winners#project-b10de1b28098"><span class="shot"><img src="/videos/winners/query-sharding.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/query-sharding.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>Query Sharding</b><i>$1,000</i></span>
-        <span class="ds">Splits sensitive queries across inference providers to limit what any one provider sees.</span>
-        <span class="aw">Private inference routing + Darkbloom</span></a></li>
-      <li><a class="won" href="/winners#project-975b8343c952"><span class="shot"><img src="/videos/winners/heretic-toolcalls.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/heretic-toolcalls.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>heretic-toolcalls</b><i>$500</i></span>
-        <span class="ds">Adds tool calling to Heretic, a workflow for decensoring open-weight models.</span>
-        <span class="aw">Own the model</span></a></li>
-      <li><a class="won" href="/winners#project-bec9754069b3"><span class="shot"><img src="/videos/winners/settled.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/settled.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>Settled</b><i>$500</i></span>
-        <span class="ds">Helps friends choose a plan through private AI agents that negotiate for each person.</span>
-        <span class="aw">Private cooperation</span></a></li>
-      <li><a class="won" href="/winners#project-eea29ea1c043"><span class="shot" style="--at: 50% 58%"><img src="/videos/winners/hive-mind.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/hive-mind.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>hive mind</b><i>$500</i></span>
-        <span class="ds">Shares agent memory over a peer-to-peer network.</span>
-        <span class="aw">Private swarm memory</span></a></li>
-      <li><a class="won" href="/winners#project-3826f89d8bb5"><span class="shot"><img src="/videos/winners/witnessdesk.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/witnessdesk.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>witnessdesk</b><i>$500</i></span>
-        <span class="ds">A private, local workflow for whistleblower intake and newsroom investigations.</span>
-        <span class="aw">Tinfoil</span></a></li>
-      <li><a class="won" href="/winners#project-68a3acfce61c"><span class="shot"><img src="/videos/winners/kinship.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/kinship.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>Kinship</b><i>$500</i></span>
-        <span class="ds">Fine-tunes a small open model to use Hindi kinship terms correctly across family relationships.</span>
-        <span class="aw">Superlinked</span></a></li>
-      <li><a class="won" href="/winners#project-6cf1a9434af5"><span class="shot"><img src="/videos/winners/membrane.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/videos/winners/membrane.mp4" aria-hidden="true" tabindex="-1"></video></span>
-        <span class="nm"><b>Membrane</b><i>$500</i></span>
-        <span class="ds">Stores agent memory in a secure enclave and controls what each model can access.</span>
-        <span class="aw">cognee</span></a></li>
-    </ul>
-    <p class="more"><a href="/winners">The winners</a><a href="/winners#projects">All 27 projects</a><a href="/edition-1">Edition 01: tracks, schedule, sponsors</a></p>
-  </section>
-
-  <section class="again" aria-labelledby="again-h">
-    <h2 id="again-h">LOCALHOST<b>:02</b> is Sat, Jan 23.</h2>
-    <p>The School, Brooklyn + remote · 9&nbsp;AM–9&nbsp;PM&nbsp;ET</p>
-    <nav class="go" aria-label="Apply">
-      <a class="cta hack" href="/apply">Apply to hack</a>
-      <a class="cta" href="/sponsor">Apply to sponsor</a>
-    </nav>
-  </section>
+  </div>
+  <footer class="foot hud"><a href="/edition-1">Edition 01 archive</a><span class="sep">·</span><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="sep">·</span><span>Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></footer>
 </main>
-<footer class="foot hud"><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="sep">·</span><span>Hosted by <a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></footer>
 
 <script type="module">
 import "./shared/forms.js"; // keeps a ?ref= share code for the application
@@ -257,37 +209,28 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = document.getElementById("top");
 const t = thermal(document.getElementById("c"), { block: 5 });
 
-// ---------- the name: LOCALHOST:02, one line when there is room, two when there is not ----------
-const word = document.getElementById("word");
-await document.fonts.load('40px "Departure Mono"');
-const probe = document.createElement("canvas").getContext("2d");
-probe.font = '100px "Departure Mono"';
-const ADV = probe.measureText("0").width / 100; // one glyph, as a share of the font size
-const lines = (w) => (w < 620 ? ["LOCALHOST", ":02"] : ["LOCALHOST:02"]);
-const sizeWord = () => {
-  word.style.width = "100%";
-  const w = word.parentElement.clientWidth, L = lines(w);
-  const s = w / (L[0].length * ADV);
-  word.style.width = w + "px"; word.style.height = Math.round(s * .86 * L.length + s * .06) + "px";
+// ---------- the Nov 7 reel: six 4 s moments in one file, the day bar shows and sets which ----------
+const reel = document.getElementById("reel"), day = [...document.querySelectorAll("#day button")], SEG = 4;
+const reelSrc = matchMedia("(max-width: 760px)").matches ? "/img/ed1/reel-640.mp4" : "/img/ed1/reel-1280.mp4";
+const mark = () => {
+  const at = reel.currentTime || 0, i = Math.min(day.length - 1, Math.floor(at / SEG));
+  day.forEach((b, k) => { b.classList.toggle("on", k === i); b.style.setProperty("--p", k < i ? 1 : k === i ? Math.min(1, (at - i * SEG) / SEG) : 0); });
 };
-sizeWord();
-addEventListener("resize", sizeWord);
-const m = mosh(word, (c, W, H) => {
-  c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
-  const L = lines(W * 3), s = Math.floor(W / (L[0].length * ADV)), row = s * .86;
-  c.font = `${s}px "Departure Mono"`; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
-  L.forEach((line, i) => c.fillText(line, 0, Math.round(s * .78 + i * row)));
-  // ":02" is the acid part: right of the ninth glyph on one line, the whole second line on two
-  const splitX = L.length === 1 ? Math.round(s * ADV * 9) : W, splitY = L.length === 1 ? H : Math.round(row + s * .04);
-  const img = c.getImageData(0, 0, W, H), d = img.data;
-  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
-    const on = d[i] > 120, acid = on && (x >= splitX || y >= splitY);
-    d[i] = on ? (acid ? 200 : 255) : 0; d[i + 1] = on ? 255 : 0; d[i + 2] = on && !acid ? 255 : 0;
-  }
-  c.putImageData(img, 0, 0);
-}, { scale: 3, fps: 14, decay: .9, floor: .02 });
-m.kick(1.3);
-hero.addEventListener("pointermove", (e) => m.kick(Math.hypot(e.movementX, e.movementY) * .0025));
+mark();
+(function run() { if (!reel.paused) mark(); requestAnimationFrame(run); })();
+reel.addEventListener("seeked", mark);
+day.forEach((b, i) => b.addEventListener("click", () => {
+  if (!reel.src) reel.src = reelSrc;
+  const go = () => { reel.currentTime = i * SEG + .05; if (!still) reel.play().catch(() => {}); };
+  if (reel.readyState >= 1) go(); else reel.addEventListener("loadedmetadata", go, { once: true });
+}));
+if (!still) new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) { if (!reel.src) reel.src = reelSrc; reel.play().catch(() => {}); } else reel.pause();
+}, { rootMargin: "160px 0px" }).observe(reel);
+
+// ---------- the two buttons stay in reach after screen one ----------
+const pin = document.getElementById("pin");
+new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; pin.classList.toggle("show", on); pin.inert = !on; }).observe(document.getElementById("go"));
 
 // ---------- camera HUD: clock, and a reticle that follows the pointer over open camera ----------
 const clock = document.getElementById("clock");
@@ -310,30 +253,39 @@ if (!still) (function follow() {
   requestAnimationFrame(follow);
 })();
 
-// ---------- the two buttons stay in reach after the first screen ----------
-const pin = document.getElementById("pin");
-new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; pin.classList.toggle("show", on); pin.inert = !on; }).observe(document.getElementById("go"));
-
-// ---------- Nov 7 camera loops: play while on screen ----------
-const cams = [...document.querySelectorAll("video.cam")];
-if (still) cams.forEach((v) => { v.controls = true; v.src = v.dataset.src; });
-else {
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: "200px 0px" });
-  cams.forEach((v) => io.observe(v));
-}
-
-// ---------- winner demos: the tile plays its demo while you point at it ----------
-if (matchMedia("(hover: hover)").matches && !still) document.querySelectorAll(".won").forEach((a) => {
-  const shot = a.querySelector(".shot"), v = a.querySelector("video");
-  if (!v) return;
-  const on = () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => shot.classList.add("on")).catch(() => {}); };
-  const off = () => { v.pause(); shot.classList.remove("on"); };
-  a.addEventListener("pointerenter", on); a.addEventListener("pointerleave", off);
-  a.addEventListener("focus", on); a.addEventListener("blur", off);
-});
+// ---------- the name: LOCALHOST:02 on one line when there is room, LOCAL / HOST:02 when there is not ----------
+// (last in the file: it waits for the font, and nothing above should wait with it)
+const word = document.getElementById("word");
+await document.fonts.load('40px "Departure Mono"');
+const probe = document.createElement("canvas").getContext("2d");
+probe.font = '100px "Departure Mono"';
+const ADV = probe.measureText("0").width / 100; // one glyph, as a share of the font size
+const lines = (w) => (w < 620 ? ["LOCAL", "HOST:02"] : ["LOCALHOST:02"]);
+const cols = (L) => Math.max(...L.map((l) => l.length));
+const sizeWord = () => {
+  word.style.width = "100%";
+  const w = word.parentElement.clientWidth, L = lines(w), s = w / (cols(L) * ADV);
+  word.style.width = w + "px"; word.style.height = Math.round(s * .86 * L.length + s * .06) + "px";
+};
+sizeWord();
+let lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; sizeWord(); } });
+const m = mosh(word, (c, W, H) => {
+  c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+  const L = lines(W * 3), s = Math.floor(W / (cols(L) * ADV)), row = s * .86;
+  c.font = `${s}px "Departure Mono"`; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
+  L.forEach((line, i) => c.fillText(line, 0, Math.round(s * .78 + i * row)));
+  // ":02" is the acid part: everything right of ":" on the last line
+  const last = L[L.length - 1], splitX = Math.round(s * ADV * last.indexOf(":")), splitY = L.length === 1 ? 0 : Math.round(row + s * .04);
+  const img = c.getImageData(0, 0, W, H), d = img.data;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    const on = d[i] > 120, acid = on && x >= splitX && y >= splitY;
+    d[i] = on ? (acid ? 200 : 255) : 0; d[i + 1] = on ? 255 : 0; d[i + 2] = on && !acid ? 255 : 0;
+  }
+  c.putImageData(img, 0, 0);
+}, { scale: 3, fps: 14, decay: .9, floor: .02 });
+m.kick(1.3);
+hero.addEventListener("pointermove", (e) => m.kick(Math.hypot(e.movementX, e.movementY) * .0025));
 </script>
 </body>
 </html>
