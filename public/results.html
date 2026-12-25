@@ -128,8 +128,10 @@ async function openSealed(priv, j) {
 }
 
 const when = (t) => new Date(t * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const yn = (v) => (typeof v === "boolean" ? (v ? "Yes" : "No") : v); // a tick box, e.g. "share my contact details with sponsors"
 const cell = (name, v) => {
   if (Array.isArray(v)) return esc(v.join(", "));
+  if (typeof v === "boolean") return yn(v);
   if (name === "email" && v) return `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
   if ((name === "link" || name === "github" || name === "x") && /^https?:\/\//i.test(v)) return `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`;
   return esc(v);
@@ -146,7 +148,7 @@ function csv(slug, data) {
   const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
   const iss = ISSUES.has(slug), refd = REFERRED.has(slug), mails = MAILS.has(slug), srcd = SOURCED.has(slug);
   const head = ["Received", "Ref", ...data.form.fields.map((f) => f.label), ...(iss ? ["Code"] : []), ...(refd ? ["Referred by", "Same IP as referrer"] : []), ...(mails ? ["Notified you", "Notified applicant"] : []), ...(srcd ? ["Came from", "Ad click", "Landing"] : [])];
-  const lines = [head.map(q).join(","), ...data.rows.map((r) => [new Date(r.at * 1000).toISOString(), r.ref, ...data.form.fields.map((f) => r.answers[f.name]), ...(iss ? [r.code] : []), ...(refd ? [referrer(r.referredBy), r.sameIp ? "yes" : ""] : []), ...(mails ? [mark(r.notified), mark(r.confirmed)] : []), ...(srcd ? [channel(r.source), r.source?.gclid ? "google" : r.source?.twclid ? "x" : "", r.source?.landing] : [])].map(q).join(","))];
+  const lines = [head.map(q).join(","), ...data.rows.map((r) => [new Date(r.at * 1000).toISOString(), r.ref, ...data.form.fields.map((f) => yn(r.answers[f.name])), ...(iss ? [r.code] : []), ...(refd ? [referrer(r.referredBy), r.sameIp ? "yes" : ""] : []), ...(mails ? [mark(r.notified), mark(r.confirmed)] : []), ...(srcd ? [channel(r.source), r.source?.gclid ? "google" : r.source?.twclid ? "x" : "", r.source?.landing] : [])].map(q).join(","))];
   return new Blob([lines.join("\n")], { type: "text/csv" });
 }
 
