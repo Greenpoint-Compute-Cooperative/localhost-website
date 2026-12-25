@@ -12,6 +12,10 @@
 .apf .msg { font-size: 13px; color: var(--mid); }
 .apf .msg:empty { display: none; }
 .apf .note { font-size: 13px; color: var(--mid); }
+/* the one opt-in box: never ticked for them */
+.apf label.chk { grid-template-columns: auto 1fr; align-items: start; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--hi); cursor: pointer; }
+.apf label.chk input { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--pri); cursor: pointer; }
+.apf label.chk + .note { margin-top: -6px; }
 .apf .cf-turnstile:empty { display: none; }
 @media (max-width: 640px) { .apf :is(input, select, textarea) { font-size: 16px; } }
 /* success */
