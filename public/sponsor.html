@@ -104,7 +104,7 @@
   .cell p { margin-top: 10px; font: 14.5px/1.6 var(--read); color: var(--mid); }
 
   /* tiers */
-  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .tier { display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; border: 1px solid var(--line); background: var(--panel); padding: 0; cursor: pointer; transition: border-color .2s, transform .15s; }
   .tier:hover, .tier:focus-visible { border-color: var(--acid); transform: translateY(-2px); outline: none; }
   .tier.mystery { border: 1px dashed var(--acid); background: linear-gradient(180deg, rgba(200,255,0,.07), var(--panel) 45%); }
@@ -112,6 +112,7 @@
   .tier.top { border-color: var(--acid); }
   .tier .hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 22px 20px 18px; border-bottom: 1px solid var(--line); width: 100%; }
   .tier .hd span:first-child { font-size: 24px; }
+  .tier .hd .price { font-size: 18px; color: var(--acid); }
   .tier ul { list-style: none; padding: 8px 20px 18px; flex: 1; width: 100%; }
   .tier li { padding: 11px 0; border-bottom: 1px dashed var(--line); font: 14px/1.45 var(--read); display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
   .tier li:last-child { border-bottom: 0; }
@@ -244,30 +245,38 @@
 </div></section>
 
 <section><div class="wrap">
-  <h2>Tiers<span class="h2s">10% off for the 3-event series (Jan, Feb, Mar) · Flexible custom tiers available</span></h2>
+  <h2>Tiers<span class="h2s">10% off for the 3-event series (Jan, Feb, Mar)</span></h2>
   <div class="tiers">
-    <button type="button" class="tier mystery" data-interest data-tier="custom">
-      <div class="hd"><span>???</span></div>
-      <ul><li>Everything in ROOT</li><li>Anchor or co-host the series</li><li>Custom track, format or hardware activation</li><li>Want to go bigger? Tell us</li></ul>
-      <div class="pick">Inquire →</div>
-    </button>
-    <button type="button" class="tier top" data-interest data-tier="root">
-      <div class="hd"><span>ROOT</span></div>
-      <ul><li>Everything in SUDO</li><li>Keynote &amp; top billing</li><li>Your own prize track, with multiple prizes</li><li>On-site booth</li><li>Media package: highlight clips cut from your keynote</li><li>6 rep passes</li></ul>
-      <div class="pick">Select ROOT →</div>
-    </button>
-    <button type="button" class="tier" data-interest data-tier="sudo">
-      <div class="hd"><span>SUDO</span></div>
-      <ul><li>Everything in USER</li><li>One named prize</li><li>Talk or workshop</li><li>Full recording of it on YouTube</li><li>4 rep passes</li></ul>
-      <div class="pick">Select SUDO →</div>
-    </button>
     <button type="button" class="tier" data-interest data-tier="user">
-      <div class="hd"><span>USER</span></div>
-      <ul><li>Basic branding package: logo on site &amp; signage, stage shout-out</li><li>Lightning talk</li></ul>
+      <div class="hd"><span>USER</span><span class="price">$10K</span></div>
+      <ul>
+        <li>Logo on the LOCALHOST site + on-site signage</li>
+        <li>Lightning talk from the main stage</li>
+      </ul>
       <div class="pick">Select USER →</div>
     </button>
+    <button type="button" class="tier" data-interest data-tier="sudo">
+      <div class="hd"><span>SUDO</span><span class="price">$15K</span></div>
+      <ul>
+        <li>Everything in USER</li>
+        <li>A named prize track: your brand on its own award category</li>
+        <li>Talk or hands-on workshop, fully recorded, posted on YouTube</li>
+        <li>Opt-in contact list for your prize-track entrants</li>
+      </ul>
+      <div class="pick">Select SUDO →</div>
+    </button>
+    <button type="button" class="tier top" data-interest data-tier="root">
+      <div class="hd"><span>ROOT</span><span class="price">$20K</span></div>
+      <ul>
+        <li>Everything in SUDO</li>
+        <li>The event keynote</li>
+        <li>A prize track that can contain multiple prizes</li>
+        <li>On-site booth in the main hacking space</li>
+        <li>Post-event media package with keynote highlight reels</li>
+      </ul>
+      <div class="pick">Select ROOT →</div>
+    </button>
   </div>
-  <p class="pot k">Part of every sponsorship goes to the shared grand prize pot.</p>
 </div></section>
 
 <div class="end"><button class="btn acid" data-interest>Become a sponsor</button></div>
@@ -285,10 +294,10 @@
     <label class="f"><span class="k">Your name</span><input name="name" required maxlength="160" autocomplete="name"></label>
     <label class="f"><span class="k">Email</span><input name="email" type="email" required autocomplete="email"></label>
     <div><span class="k" id="tier-label">Tier</span><div class="opts" role="radiogroup" aria-labelledby="tier-label">
-      <label><input type="radio" name="tier" value="custom" required>??? / Custom</label>
       <label><input type="radio" name="tier" value="root">ROOT</label>
       <label><input type="radio" name="tier" value="sudo">SUDO</label>
-      <label><input type="radio" name="tier" value="user">USER</label>
+      <label><input type="radio" name="tier" value="user" required>USER</label>
+      <label><input type="radio" name="tier" value="custom">Custom</label>
     </div></div>
     <div><span class="k" id="scope-label">Scope</span><div class="opts" role="radiogroup" aria-labelledby="scope-label">
       <label><input type="radio" name="scope" value="single" required>Jan 23 only</label>
