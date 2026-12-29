@@ -84,14 +84,15 @@ export function wireApplyForm(form, msg, { scrollTo } = {}) {
     try {
       const res = await fetch(FORMS_API + "/api/f/localhost-2-hacker", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ...SOURCE }) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.fieldErrors ? Object.values(data.fieldErrors).join(" ") : data.error || "HTTP " + res.status);
+      if (!res.ok) throw new Error(Object.values(data.fieldErrors || {}).join(" ") || data.error || "HTTP " + res.status);
       convert("hacker");
       form.classList.add("sent");
       form.innerHTML = doneHTML(/^[a-z2-7]{8}$/.test(data.ref || "") ? data.ref : "");
       (scrollTo || form).scrollIntoView({ block: "start", behavior: "smooth" });
     } catch (err) {
       msg.textContent = /spam check/i.test(err.message) ? "Complete the Cloudflare check above, then click Apply." : err.message || "Something broke. Try again in a moment.";
-      if (!/spam check/i.test(err.message) && widget !== null) window.turnstile?.reset(widget);
+      // Always ask for a fresh token: a refused one is spent, and sending it again fails the same way.
+      if (widget !== null) window.turnstile?.reset(widget);
       btn.disabled = false;
     }
   });
