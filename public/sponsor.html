@@ -373,7 +373,7 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify({ ...body, ...SOURCE }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.fieldErrors ? Object.values(data.fieldErrors).join(" ") : data.error || "HTTP " + res.status);
+    if (!res.ok) throw new Error(Object.values(data.fieldErrors || {}).join(" ") || data.error || "HTTP " + res.status);
     convert("sponsor");
     form.style.display = "none"; document.getElementById("sent").style.display = "block";
   } catch (err) {
