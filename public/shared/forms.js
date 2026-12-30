@@ -18,3 +18,6 @@ export const REF = (() => {
     return q;
   }
 })();
+
+// Tells shared/steps.js (the visit counts), if it loaded, that a form failed or went through.
+export const step = (name, detail) => document.dispatchEvent(new CustomEvent("step", { detail: [name, detail] }));

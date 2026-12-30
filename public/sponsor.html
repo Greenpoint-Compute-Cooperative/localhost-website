@@ -307,7 +307,7 @@
 <script type="module">
 import { thermal } from "./shared/thermal.js";
 import { cube } from "./shared/cube.js";
-import { FORMS_API, LOCAL } from "./shared/forms.js";
+import { FORMS_API, LOCAL, step } from "./shared/forms.js";
 import { SOURCE, convert } from "./shared/track.js";
 cube(document.getElementById("mark"));
 thermal(document.getElementById("c"), { block: 6 });
@@ -363,6 +363,7 @@ form.addEventListener("submit", async (e) => {
   if (!body.budget?.trim()) delete body.budget;
   if (!body.note?.trim()) delete body.note;
   if (!body["cf-turnstile-response"]) {
+    step("error", "human-check");
     msg.textContent = "Complete the Cloudflare check and try again.";
     return;
   }
@@ -375,13 +376,16 @@ form.addEventListener("submit", async (e) => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(Object.values(data.fieldErrors || {}).join(" ") || data.error || "HTTP " + res.status);
     convert("sponsor");
+    step("done");
     form.style.display = "none"; document.getElementById("sent").style.display = "block";
   } catch (err) {
+    step("error", /spam check/i.test(err.message) ? "human-check" : "server");
     msg.textContent = err.message || "Something broke. Try again in a moment.";
     window.turnstile?.reset(widget);
     btn.disabled = false;
   }
 });
 </script>
+<script type="module" src="/shared/steps.js"></script>
 </body>
 </html>

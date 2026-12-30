@@ -2,12 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "localhost-website",
   "compatibility_date": "2026-10-12",
+  "main": "worker/index.js",
+  // Files are served before the Worker runs; it only sees paths that are not a file (/steps).
+  // Per-request logs are off because they would hold visitors' request details.
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false }
   },
   "assets": {
-    "directory": "public"
+    "directory": "public",
+    "binding": "ASSETS"
   },
+  "analytics_engine_datasets": [
+    { "binding": "STEPS", "dataset": "localhost_steps" }
+  ],
   "workers_dev": true,
   "routes": [
     { "pattern": "localhostai.nyc", "custom_domain": true },

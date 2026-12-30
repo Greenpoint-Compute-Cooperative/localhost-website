@@ -608,5 +608,6 @@ for(const video of videos)video.addEventListener('play',()=>{for(const other of 
 function showLinkedProject(){if(location.hash.startsWith('#project-')&&document.getElementById(location.hash.slice(1))){directory.open=true;search.value='';filter.setAttribute('aria-pressed','false');update();}}
 showLinkedProject();window.addEventListener('hashchange',showLinkedProject);
 </script>
+<script type="module" src="/shared/steps.js"></script>
 </body>
 </html>
