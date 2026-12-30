@@ -1,5 +1,5 @@
 // Edition 02 application shared by the homepage and /apply.
-import { FORMS_API, LOCAL, REF } from "./forms.js";
+import { FORMS_API, LOCAL, REF, step } from "./forms.js";
 import { SOURCE, convert } from "./track.js";
 
 // GitHub goes in as https://github.com/<user or path>; X as https://x.com/<handle>, left out when empty.
@@ -52,21 +52,22 @@ export function wireApplyForm(form, msg, { scrollTo } = {}) {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(form));
     for (const k of ["email", "github"]) {
-      if (!String(body[k] ?? "").trim()) { msg.textContent = k === "email" ? "Enter an email for your private Luma invite." : "Enter a GitHub username or github.com URL."; form.elements[k]?.focus(); return; }
+      if (!String(body[k] ?? "").trim()) { step("error", k); msg.textContent = k === "email" ? "Enter an email for your private Luma invite." : "Enter a GitHub username or github.com URL."; form.elements[k]?.focus(); return; }
     }
     body.email = body.email.trim();
     if (!["in-person", "remote", "not-sure"].includes(body.attendance)) {
+      step("error", "attendance");
       msg.textContent = "Choose how you plan to join."; form.elements.attendance.focus(); return;
     }
     if (!body.series) delete body.series;
     if (!body.building?.trim()) delete body.building;
     const gh = githubUrl(body.github);
-    if (!gh) { msg.textContent = "Enter a GitHub username or github.com URL."; form.elements.github?.focus(); return; }
+    if (!gh) { step("error", "github"); msg.textContent = "Enter a GitHub username or github.com URL."; form.elements.github?.focus(); return; }
     body.github = gh;
     if (!String(body.x ?? "").trim()) delete body.x;
     else {
       const x = xUrl(body.x);
-      if (!x) { msg.textContent = "Enter an @handle or x.com URL."; form.elements.x?.focus(); return; }
+      if (!x) { step("error", "x"); msg.textContent = "Enter an @handle or x.com URL."; form.elements.x?.focus(); return; }
       body.x = x;
     }
     const btn = form.querySelector("button[type=submit]");
@@ -77,7 +78,7 @@ export function wireApplyForm(form, msg, { scrollTo } = {}) {
     if (!token()) {
       msg.textContent = "checking you're human…";
       for (const t0 = Date.now(); !token() && Date.now() - t0 < 20000; ) await new Promise((r) => setTimeout(r, 250));
-      if (!token()) { msg.textContent = "Complete the Cloudflare check above, then click Apply."; btn.disabled = false; return; }
+      if (!token()) { step("error", "human-check"); msg.textContent = "Complete the Cloudflare check above, then click Apply."; btn.disabled = false; return; }
     }
     body["cf-turnstile-response"] = token();
     msg.textContent = "sending…";
@@ -86,10 +87,12 @@ export function wireApplyForm(form, msg, { scrollTo } = {}) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(Object.values(data.fieldErrors || {}).join(" ") || data.error || "HTTP " + res.status);
       convert("hacker");
+      step("done");
       form.classList.add("sent");
       form.innerHTML = doneHTML(/^[a-z2-7]{8}$/.test(data.ref || "") ? data.ref : "");
       (scrollTo || form).scrollIntoView({ block: "start", behavior: "smooth" });
     } catch (err) {
+      step("error", /spam check/i.test(err.message) ? "human-check" : "server");
       msg.textContent = /spam check/i.test(err.message) ? "Complete the Cloudflare check above, then click Apply." : err.message || "Something broke. Try again in a moment.";
       // Always ask for a fresh token: a refused one is spent, and sending it again fails the same way.
       if (widget !== null) window.turnstile?.reset(widget);
