@@ -16,3 +16,9 @@ Fonts: Departure Mono and IBM Plex Mono, both SIL Open Font License (see `public
     python3 scripts/stats.py --hours 24
 
 Numbers are page loads, not people, and each click or field counts once per load. Counts from preview addresses are kept apart (`--test`).
+
+## Search engines and AI agents
+
+`python3 scripts/build_pages.py` writes `/faq`, a page per project (`/winners/<project>`), `sitemap.xml`, `llms.txt`, and the event data and canonical link in the main pages. The date, place, cost and FAQ live at the top of that file. Run it after changing them, and commit what it wrote. `/apply#email=…&github=…` opens the form with answers already filled in; the person still presses Apply.
+
+`public/61bb12af17c7616d22bdc8f62e3b5ac7.txt` proves to Bing's IndexNow that we own the site. It is public by design; keep it.

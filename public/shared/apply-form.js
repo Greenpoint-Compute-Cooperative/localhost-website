@@ -31,8 +31,25 @@ export function doneHTML(code) {
     ${share}`;
 }
 
+// /apply#email=…&github=…: answers an AI agent filled in for someone (see /llms.txt). They stay in this
+// browser until the person presses Apply. The sponsor box is never ticked for them.
+function prefill(form, msg) {
+  const q = new URLSearchParams(location.hash.slice(1));
+  let n = 0;
+  for (const k of ["email", "github", "attendance", "x", "building", "series"]) {
+    const el = form.elements[k], v = (q.get(k) || "").trim().slice(0, 2000);
+    if (!el || !v) continue;
+    if (el.tagName === "SELECT" && ![...el.options].some((o) => o.value === v)) continue;
+    el.value = v; n++;
+  }
+  if (!n) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  msg.textContent = "Filled in for you. Check it, then press Apply.";
+}
+
 export function wireApplyForm(form, msg, { scrollTo } = {}) {
   if (REF) form.insertAdjacentHTML("beforeend", `<input type="hidden" name="ref" value="${REF}">`);
+  prefill(form, msg);
   // Turnstile is rendered explicitly (api.js?render=explicit): the home page builds its form after
   // api.js may already have scanned the page, so implicit rendering could miss it and no token ever
   // arrived. Cloudflare's always-pass test key on localhost (see forms.js).

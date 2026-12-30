@@ -1,0 +1,30 @@
+/* Plain reading pages: /faq and /winners/<project>. Same look as /winners. */
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --bg: #0c0e11; --panel: #13171b; --line: #30363b; --mid: #b1b9c1; --read: "IBM Plex Mono", ui-monospace, monospace; }
+body { height: auto; background: var(--bg); color: #f3f5f6; }
+a { text-underline-offset: .22em; } a:hover { color: var(--acid); }
+a:focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; }
+.wrap { max-width: 860px; margin: auto; padding: 0 32px; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.brand { text-decoration: none; font-size: 16px; }
+nav { display: flex; gap: 24px; }
+nav a { font: 11px var(--mono); text-transform: uppercase; text-decoration: none; color: var(--mid); padding: 20px 0; }
+.k { font: 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acid); }
+main { padding: 60px 0 0; }
+h1 { font: 400 clamp(34px, 6vw, 60px)/1.12 var(--mono); letter-spacing: -.05em; margin-top: 16px; overflow-wrap: anywhere; }
+h2 { font: 400 19px/1.5 var(--mono); letter-spacing: -.02em; }
+main p { font: 15px/1.8 var(--read); color: var(--mid); max-width: 66ch; margin-top: 12px; }
+main p.line { font-size: 18px; line-height: 1.7; color: #f3f5f6; margin-top: 22px; }
+.badges { list-style: none; margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+.badges li { font: 12px/1.7 var(--read); border: 1px solid #425335; background: #192215; color: #e0efcb; padding: 5px 9px; }
+video { display: block; width: 100%; margin-top: 30px; background: #000; border: 1px solid var(--line); }
+.qa { border-top: 1px solid var(--line); padding: 26px 0; } .qa:first-of-type { margin-top: 40px; }
+.next { margin-top: 56px; padding: 28px; background: var(--panel); border: 1px solid #52643b; }
+.next p { margin-top: 8px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.go .btn { border-color: #3a424c; color: #f3f5f6; } .go .btn.acid { color: #0b0b0c; border-color: var(--acid); }
+.go .btn:hover { background: #f3f5f6; color: #0b0b0c; }
+footer { padding: 60px 0 30px; color: var(--mid); font: 11px/1.8 var(--read); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+@media (max-width: 760px) { .wrap { padding: 0 20px; } main { padding-top: 38px; } nav { gap: 16px; } .next { padding: 22px; } }

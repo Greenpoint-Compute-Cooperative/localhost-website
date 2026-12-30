@@ -63,11 +63,13 @@ def main():
 
     show = lambda d: ", ".join(f"{k or '(none)'} {v}" for k, v in d.items()) or "none"
     print(f"Last {a.hours} hours" + (f", campaign {a.campaign}" if a.campaign else "") + (" (TEST)" if a.test else ""))
-    for page in ("home", "apply", "sponsor", "winners"):
+    for page in ("home", "apply", "sponsor", "winners", "project", "faq"):
         print(f"\n{page.upper()}  {total(page, 'view')} views")
         print(f"  from      {show(total(page, 'view', by='source'))}")
         print(f"  device    {show(total(page, 'view', by='device'))}")
         print(f"  clicks to {show(total(page, 'go', by='detail'))}")
+        if page == "project":
+            print(f"  which     {show(total(page, 'view', by='detail'))}")
         if page not in FIELDS:
             continue
         if page == "sponsor":
@@ -76,6 +78,7 @@ def main():
         for f in FIELDS[page]:
             print(f"    {f:20}{total(page, 'field', f)}")
         print(f"  pressed send {total(page, 'send')}, went through {total(page, 'done')}")
+        print(f"  sent from {show(total(page, 'done', by='source'))}")
         print(f"  errors    {show(total(page, 'error', by='detail'))}")
         if page == "apply":
             print(f"  shared on X {total(page, 'share')}")

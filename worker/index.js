@@ -1,7 +1,7 @@
 // The site is static files; this only answers POST /steps, the visit counts sent by
 // public/shared/steps.js. Each count is one row in Workers Analytics Engine: page, step, detail,
 // source, campaign and phone/desktop. No cookie, visitor id, IP address or form answer is kept.
-const PAGES = ["home", "apply", "sponsor", "winners"];
+const PAGES = ["home", "apply", "sponsor", "winners", "project", "faq"];
 const STEPS = ["view", "go", "open", "start", "field", "send", "error", "done", "share"];
 const word = (v) => (typeof v === "string" && /^[a-z0-9][a-z0-9._-]{0,39}$/i.test(v) ? v.toLowerCase() : "");
 const LIVE = ["localhostai.nyc", "www.localhostai.nyc"];
