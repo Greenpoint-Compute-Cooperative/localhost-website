@@ -1,0 +1,5 @@
+# Search engines keep one address for the site: localhostai.nyc.
+https://localhost-website.gpcc.workers.dev/*
+  X-Robots-Tag: noindex
+https://:version.gpcc.workers.dev/*
+  X-Robots-Tag: noindex

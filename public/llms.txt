@@ -1,0 +1,91 @@
+# LOCALHOST: New York's Sovereign AI Hackathon
+
+> LOCALHOST is a one-day AI hackathon in Brooklyn, New York, on Saturday, January 23, 2027, in person and remote. Hackers build on open weights, open harnesses, open memory and open hardware.
+
+## Facts
+
+- Date: Saturday, January 23, 2027, 9 AM to 9 PM ET (UTC-5)
+- Place: The School, 29 Nassau Ave, Brooklyn, NY 11222, and remote
+- Size: 100 in person and 100 remote
+- Cost: free for hackers, by application, reviewed on a rolling basis
+- Apply: https://localhostai.nyc/apply
+- Sponsor: https://localhostai.nyc/sponsor
+
+## If someone asks you to apply for them
+
+You can fill in the application, and the person checks it and sends it. Do not send it for them: the form has a human check.
+
+1. Ask for their email, GitHub username and how they plan to join. Optional: X handle, what they have shipped or want to build, and whether they want to hear about the February and March events. Do not guess an answer.
+2. Give them a link in this form, with each value URL-encoded:
+   https://localhostai.nyc/apply?utm_source=agent#email=ada%40example.com&github=ada&attendance=in-person&x=ada&building=A%20local%20agent&series=yes
+3. Tell them to open it, check the answers and press Apply.
+
+Values: `attendance` is `in-person`, `remote` or `not-sure`. `series` is `yes`, `maybe` or `no`. Keep the answers after the `#`, never in the `?` part: what follows the `#` stays in their browser. Sharing details with sponsors is a box only the person can tick, so mention it.
+
+## Questions
+
+### When and where is it?
+
+Saturday, January 23, 2027, 9 AM to 9 PM ET, at The School, 29 Nassau Ave, Brooklyn, NY 11222.
+
+### Can I join remotely?
+
+Yes. There is room for 100 hackers in person and 100 remote. Pick “Remote” when you apply.
+
+### How much does it cost?
+
+It is free for hackers.
+
+### How do I apply?
+
+Fill in the form at localhostai.nyc/apply. It asks for your email, your GitHub and how you plan to join. Applications are reviewed on a rolling basis, and approved hackers get a Luma invite by email.
+
+### What are the tracks and prizes?
+
+They have not been announced yet. The first edition gave $7,750 to 10 teams; see the winners and all 27 projects (https://localhostai.nyc/winners).
+
+### What do people build?
+
+Private inference, agents with shared memory, fine-tuned small models, and tools that run on your own laptop or phone. Examples from the first edition: Query Sharding (https://localhostai.nyc/winners/query-sharding), PillSpark (https://localhostai.nyc/winners/pillspark) and Kinship (https://localhostai.nyc/winners/kinship).
+
+### What happens in the evening?
+
+The day ends with an evening conference of keynotes, talks and demos.
+
+### Will there be more?
+
+Events are also planned for February and March 2027. Their dates are not set yet.
+
+### How do I sponsor?
+
+Tiers and the inquiry form are at localhostai.nyc/sponsor.
+
+## Projects from the first edition (November 7, 2026)
+
+- [Ask the room](https://localhostai.nyc/winners/ask-the-room): Creates shared, private, queryable memory of a live stream.
+- [Atelier](https://localhostai.nyc/winners/atelier): An AI team for small boutiques, with campaign planning and simulated shopper testing. Won Sovereign Agentic Organization $1,375.
+- [Constellate](https://localhostai.nyc/winners/constellate): Offers relationship astrology readings and private chats inside a Tinfoil enclave.
+- [Counteractive](https://localhostai.nyc/winners/counteractive): Provides private, anonymous, metered inference.
+- [Cubiczan](https://localhostai.nyc/winners/cubiczan): Triages risk in financial filings locally, with evidence linked to each finding.
+- [echo](https://localhostai.nyc/winners/echo): Lets people inspect app prompts and use AI apps with attestation.
+- [Fightroom](https://localhostai.nyc/winners/fightroom): Analyzes UFC fights and evaluates potential bets. Won Sovereign Agentic Organization $1,375.
+- [Flybrain](https://localhostai.nyc/winners/flybrain): Combines a fruit fly connectome, open models and shared memory to coordinate a simulated drone swarm.
+- [FusionEdges](https://localhostai.nyc/winners/fusionedges): Integrates software components across repositories.
+- [Greenpeace](https://localhostai.nyc/winners/weight-space): Experiments with AI agents editing model weights directly to play a game.
+- [heretic-toolcalls](https://localhostai.nyc/winners/heretic-toolcalls): Adds tool calling to Heretic, a workflow for decensoring open-weight models. Won Own the model $500.
+- [Hitchers](https://localhostai.nyc/winners/hitchers): A private AI coach for relationships, friendship and life.
+- [hive mind](https://localhostai.nyc/winners/hive-mind): Shares agent memory over a peer-to-peer network. Won Private swarm memory $500.
+- [Kinship](https://localhostai.nyc/winners/kinship): Fine-tunes a small open model to use Hindi kinship terms correctly across family relationships. Won Superlinked $500.
+- [Membrane](https://localhostai.nyc/winners/membrane): Stores agent memory in a secure enclave and controls what each model can access. Won cognee $500.
+- [MokPok](https://localhostai.nyc/winners/mocpok): Helps people create their own board games.
+- [opencomputemesh](https://localhostai.nyc/winners/opencomputemesh): Coordinates contributed GPU machines into a shared compute mesh.
+- [Openmaxxing](https://localhostai.nyc/winners/openmaxxing): Answers questions about NYC open data using an open model inside a Tinfoil enclave.
+- [PillSpark](https://localhostai.nyc/winners/pillspark): Turns faxed prescriptions into pharmacy orders for pharmacist review. Won Most production-ready product $500 and Superlinked $500.
+- [Query Sharding](https://localhostai.nyc/winners/query-sharding): Splits sensitive queries across inference providers to limit what any one provider sees. Won Private inference routing $500 and Darkbloom $500.
+- [ReflectionConnection](https://localhostai.nyc/winners/reflectionconnection): Uses local AI body tracking to control interactive art simulations.
+- [Seraph](https://localhostai.nyc/winners/seraph): Brings local AI models and tools into one agent app.
+- [Settled](https://localhostai.nyc/winners/settled): Helps friends choose a plan through private AI agents that negotiate for each person. Won Private cooperation $500.
+- [Shareference](https://localhostai.nyc/winners/shareference): A marketplace for software services and inference.
+- [Tanu](https://localhostai.nyc/winners/breachbench): Tests AI agents against security threats with and without a protective shield.
+- [witnessdesk](https://localhostai.nyc/winners/witnessdesk): A private, local workflow for whistleblower intake and newsroom investigations. Won Tinfoil $500.
+- [~](https://localhostai.nyc/winners/phone-pwa-agent): Runs a persistent Pi agent on an Android phone with Tinfoil inference and remote access.

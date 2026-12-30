@@ -3,8 +3,8 @@
 // Loaded by its own <script> tag, never imported by a form, so a blocked counter cannot break one.
 import { SOURCE } from "./track.js";
 
-const page = { "/": "home", "/index": "home", "/apply": "apply", "/sponsor": "sponsor", "/winners": "winners" }[
-  location.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1")];
+const page = { "/": "home", "/index": "home", "/apply": "apply", "/sponsor": "sponsor", "/winners": "winners", "/faq": "faq" }[
+  location.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1")] || (/^\/winners\/./.test(location.pathname) ? "project" : "");
 const sent = new Set();
 
 function count(step, detail = "") {
@@ -22,7 +22,7 @@ function count(step, detail = "") {
   } catch {}
 }
 
-count("view");
+count("view", page === "project" ? location.pathname.split("/")[2].replace(/\.html$/, "") : "");
 document.addEventListener("step", (e) => count(...e.detail)); // step() in forms.js: error, done
 
 document.addEventListener("click", (e) => {
@@ -31,7 +31,7 @@ document.addEventListener("click", (e) => {
   if (el.matches("[data-interest]")) return count("open", el.dataset.tier || "general");
   if (el.matches("form button[type=submit]")) return count("send");
   const to = el.getAttribute("href") || "";
-  if (/^\/(apply|sponsor|winners|edition-1)\b/.test(to)) count("go", to.match(/^\/([a-z0-9-]+)/)[1]);
+  if (/^\/(apply|sponsor|winners|edition-1|faq)\b/.test(to)) count("go", to.match(/^\/([a-z0-9-]+)/)[1]);
   else if (/x\.com\/intent\/post/.test(to)) count("share", "x");
 }, true);
 

@@ -64,6 +64,10 @@
 /* Turnstile's flexible widget is at least 300px; on 320px phones let the card clip it instead of widening the page */
 .cf-turnstile { max-width: 100%; overflow: hidden; }
 </style>
+<!-- build_pages -->
+<link rel="canonical" href="https://localhostai.nyc/apply">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hackathon", "@id": "https://localhostai.nyc/#edition-2", "name": "LOCALHOST Edition 02: New York's Sovereign AI Hackathon", "alternateName": ["LOCALHOST NYC", "LOCALHOST AI"], "description": "LOCALHOST is a one-day AI hackathon in Brooklyn, New York, on Saturday, January 23, 2027, in person and remote. Hackers build on open weights, open harnesses, open memory and open hardware.", "url": "https://localhostai.nyc/", "image": "https://localhostai.nyc/img/school/leg1-thermal.jpg", "startDate": "2027-01-23T09:00:00-05:00", "endDate": "2027-01-23T21:00:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode", "location": [{"@type": "Place", "name": "The School", "url": "https://theschool.nyc", "address": {"@type": "PostalAddress", "streetAddress": "29 Nassau Ave", "addressLocality": "Brooklyn", "addressRegion": "NY", "postalCode": "11222", "addressCountry": "US"}}, {"@type": "VirtualLocation", "url": "https://localhostai.nyc/apply"}], "organizer": {"@type": "Organization", "name": "LOCALHOST", "url": "https://localhostai.nyc/"}, "maximumPhysicalAttendeeCapacity": 100, "maximumVirtualAttendeeCapacity": 100, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://localhostai.nyc/apply", "availability": "https://schema.org/InStock"}}</script>
+<!-- /build_pages -->
 </head>
 <body>
 <canvas class="thermal" id="c"></canvas>
@@ -103,7 +107,7 @@
     <div class="row2"><button class="b pri" type="submit">Apply</button><span class="msg" id="apmsg" role="status"></span></div>
   </form>
 </main>
-<nav class="foot hud"><a href="/">← localhost</a><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="host">Hosted by <span><a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></span></nav>
+<nav class="foot hud"><a href="/">← localhost</a><a href="/faq">FAQ</a><a href="https://theschool.nyc" target="_blank" rel="noopener">The School, NYC ↗</a><span class="host">Hosted by <span><a href="https://x.com/DistributedMarz" target="_blank" rel="noopener"><canvas id="mark" aria-hidden="true"></canvas> dmarz</a>, <a href="https://x.com/BrennerSpear" target="_blank" rel="noopener">Brenner</a> &amp; Emma</span></span></nav>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script type="module">
